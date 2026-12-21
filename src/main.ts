@@ -9,6 +9,7 @@ import {
   type Combustivel,
   type Dados,
   NOMES_COMBUSTIVEL,
+  TANQUE_LITROS,
   carregarDados,
   escapar,
   combustiveisDisponiveis,
@@ -16,6 +17,7 @@ import {
   formatarData,
   formatarPreco,
   ranking,
+  resumir,
   titulo,
 } from "./dados";
 import { criarMapa, desenharPostos, focar } from "./mapa";
@@ -23,6 +25,7 @@ import { criarMapa, desenharPostos, focar } from "./mapa";
 const status = document.getElementById("atualizacao")!;
 const listaEl = document.getElementById("ranking")!;
 const tituloLista = document.getElementById("titulo-lista")!;
+const resumoEl = document.getElementById("resumo")!;
 const combustiveisEl = document.getElementById("combustiveis")!;
 const cidadesEl = document.getElementById("cidades")!;
 
@@ -84,6 +87,20 @@ function renderizar(dados: Dados, estado: Estado): void {
   tituloLista.textContent = `${NOMES_COMBUSTIVEL[estado.combustivel]} · ${
     estado.cidade ?? "toda a Baixada"
   }`;
+
+  const resumo = resumir(ordenados, estado.combustivel);
+  const quantos = `${ordenados.length} ${
+    ordenados.length === 1 ? "posto pesquisado" : "postos pesquisados"
+  } pela ANP, do mais barato ao mais caro.`;
+  resumoEl.innerHTML = resumo
+    ? `${quantos} A diferença entre o primeiro e o último é de <strong>${formatarPreco(
+        resumo.diferenca,
+      )}</strong>${
+        resumo.economiaTanque !== null
+          ? ` por litro, ou <strong>${formatarPreco(resumo.economiaTanque)}</strong> num tanque de ${TANQUE_LITROS} litros.`
+          : "."
+      }`
+    : quantos;
 
   if (ordenados.length === 0) {
     const vazio = document.createElement("li");
