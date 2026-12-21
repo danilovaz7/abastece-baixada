@@ -6,6 +6,7 @@ import {
   formatarData,
   formatarPreco,
   ranking,
+  resumir,
   titulo,
 } from "./dados";
 
@@ -93,5 +94,25 @@ describe("ranking", () => {
 
   it("lista só os combustíveis que existem nos dados", () => {
     expect(combustiveisDisponiveis([santos("a", 6)])).toEqual(["gasolina_comum"]);
+  });
+});
+
+describe("resumir", () => {
+  const p = (cnpj: string, v: number, unidade = "R$ / litro") => ({
+    ...posto(cnpj),
+    precos: { gasolina_comum: { valor: v, unidade, data: "2026-12-14" } },
+  });
+
+  it("calcula a diferença por litro e no tanque de 50 litros", () => {
+    const r = resumir([p("a", 5.84), p("b", 6.2), p("c", 6.79)], "gasolina_comum");
+    expect(r).toEqual({ menor: 5.84, maior: 6.79, diferenca: 0.95, economiaTanque: 47.5 });
+  });
+
+  it("não calcula tanque para combustível vendido por m³", () => {
+    expect(resumir([p("a", 4, "R$ / m³"), p("b", 5, "R$ / m³")], "gasolina_comum")?.economiaTanque).toBeNull();
+  });
+
+  it("precisa de pelo menos dois postos", () => {
+    expect(resumir([p("a", 6)], "gasolina_comum")).toBeNull();
   });
 });

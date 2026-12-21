@@ -103,6 +103,7 @@ a:focus-visible,
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+  min-height: 36px;
 }
 
 .opcao {
@@ -159,14 +160,19 @@ a:focus-visible,
 }
 
 .lista__titulo {
-  margin: 0;
+  margin: 0 0 12px;
   font: 700 1.5rem/1.1 var(--titulo);
 }
 
-.lista__sub {
-  margin: 4px 0 12px;
-  font-size: 0.8125rem;
-  color: var(--cinza);
+
+.resumo {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--amarelo);
+  background: #fff;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  min-height: calc(3lh + 16px);
 }
 
 .ranking {
@@ -276,6 +282,15 @@ button.item__botao:focus-visible {
   body {
     grid-template-rows: auto auto auto auto;
     height: auto;
+  }
+
+  .topo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .atualizacao {
+    min-height: 1.5em;
   }
 
   .filtros {

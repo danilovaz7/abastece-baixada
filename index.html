@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Abastece Baixada · postos mais baratos de Santos, São Vicente, Guarujá e Cubatão</title>
+    <meta name="theme-color" content="#17191c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Abastece Baixada · postos mais baratos da Baixada Santista" />
+    <meta
+      property="og:description"
+      content="Gasolina, etanol e diesel: veja no mapa os postos mais baratos de Santos, São Vicente, Guarujá e Cubatão, com dados semanais da ANP."
+    />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="description"
       content="Mapa com o preço da gasolina, do etanol e do diesel nos postos de Santos, São Vicente, Guarujá e Cubatão, a partir da pesquisa semanal da ANP."
@@ -27,8 +38,10 @@
     <main class="conteudo">
       <section class="lista" aria-labelledby="titulo-lista">
         <h2 id="titulo-lista" class="lista__titulo">Mais baratos</h2>
-        <p class="lista__sub">Do mais barato ao mais caro, entre os postos pesquisados pela ANP.</p>
-        <ol id="ranking" class="ranking"></ol>
+        <p id="resumo" class="resumo" aria-live="polite">Calculando a diferença de preço…</p>
+        <ol id="ranking" class="ranking">
+          <li class="ranking__vazio">Carregando preços…</li>
+        </ol>
       </section>
       <div id="mapa" class="mapa" role="region" aria-label="Mapa dos postos"></div>
     </main>

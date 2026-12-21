@@ -137,3 +137,27 @@ export function ranking(postos: Posto[], combustivel: Combustivel, cidade: strin
         a.nome.localeCompare(b.nome, "pt-BR"),
     );
 }
+
+export const TANQUE_LITROS = 50;
+
+export interface Resumo {
+  menor: number;
+  maior: number;
+  diferenca: number;
+  economiaTanque: number | null;
+}
+
+/** Diferença entre o posto mais barato e o mais caro de uma lista já ordenada. */
+export function resumir(ordenados: Posto[], combustivel: Combustivel): Resumo | null {
+  if (ordenados.length < 2) return null;
+  const menor = ordenados[0].precos[combustivel]!.valor;
+  const maior = ordenados[ordenados.length - 1].precos[combustivel]!.valor;
+  const diferenca = Math.round((maior - menor) * 100) / 100;
+  const porLitro = ordenados[0].precos[combustivel]!.unidade.includes("litro");
+  return {
+    menor,
+    maior,
+    diferenca,
+    economiaTanque: porLitro ? Math.round(diferenca * TANQUE_LITROS * 100) / 100 : null,
+  };
+}
