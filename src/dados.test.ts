@@ -4,6 +4,8 @@ import {
   combustiveisDisponiveis,
   espalhar,
   linkCorrecao,
+  linkRota,
+  nomeCurto,
   faixasDePreco,
   formatarData,
   formatarPreco,
@@ -209,5 +211,41 @@ describe("linkCorrecao", () => {
     expect(url.pathname).toBe("/danilovaz7/abastece-baixada/issues/new");
     expect(url.searchParams.get("template")).toBe("posto.yml");
     expect(url.searchParams.get("posto")).toContain("12345678000199");
+  });
+});
+
+describe("nomeCurto", () => {
+  it("tira a parte jurídica do nome", () => {
+    expect(nomeCurto("AUTO POSTO NOVO MILENIO LTDA")).toBe("Novo Milenio");
+    expect(nomeCurto("ESTEVEZ & ESTEVEZ COMERCIO E SERVICOS AUTOMOTIVOS LTDA")).toBe(
+      "Estevez & Estevez",
+    );
+    expect(nomeCurto("TANSER COMERCIO DE COMBUSTIVEIS LTDA - ME")).toBe("Tanser");
+    expect(nomeCurto("CCRS AUTO POSTO SOCIEDADE EMPRESARIA UNIPESSOAL LTDA")).toBe(
+      "Ccrs Auto Posto",
+    );
+    expect(nomeCurto("POSTO AGN LTDA")).toBe("Posto Agn");
+    expect(nomeCurto("MAFADI COMERCIO DE PRODUTOS AUTOMOTIVOS LTDA")).toBe("Mafadi");
+    expect(nomeCurto("GDO PARTICIPACOES S/A")).toBe("Gdo Participacoes");
+    expect(nomeCurto("LTDA")).toBe("Ltda");
+  });
+});
+
+describe("linkRota", () => {
+  it("usa o ponto exato ou, se aproximado, o endereço", () => {
+    const p = posto("1");
+    expect(linkRota({ ...p, local: { lat: -23.9, lon: -46.3, precisao: "posto" } })).toContain(
+      "destination=-23.9%2C-46.3",
+    );
+    expect(linkRota({ ...p, local: { lat: -23.9, lon: -46.3, precisao: "rua" } })).toContain(
+      "destination=Rua+A%2C+1+-+Santos%2C+SP",
+    );
+  });
+});
+
+describe("haQuanto com data sem hora", () => {
+  it("conta o dia do calendário", () => {
+    expect(haQuanto("2026-12-14", new Date(2026, 11, 21, 8))).toBe("há 7 dias");
+    expect(haQuanto("2026-12-21", new Date(2026, 11, 21, 23))).toBe("hoje");
   });
 });

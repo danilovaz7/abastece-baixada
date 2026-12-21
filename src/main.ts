@@ -19,13 +19,16 @@ import {
   origemDoPreco,
   escapar,
   formatarData,
+  haQuanto,
+  linkRota,
+  nomeCurto,
+  ondeFica,
   combustiveisDisponiveis,
   faixasDePreco,
   formatarPreco,
   ranking,
   resumir,
   semPreco,
-  titulo,
 } from "./dados";
 import { criarMapa, desenharPostos, focar } from "./mapa";
 
@@ -33,6 +36,7 @@ const status = document.getElementById("atualizacao")!;
 const listaEl = document.getElementById("ranking")!;
 const tituloLista = document.getElementById("titulo-lista")!;
 const resumoEl = document.getElementById("resumo")!;
+const destaqueEl = document.getElementById("destaque")!;
 const semPrecoEl = document.getElementById("sem-preco") as HTMLDetailsElement;
 const semPrecoResumo = document.getElementById("sem-preco-resumo")!;
 const semPrecoLista = document.getElementById("sem-preco-lista")!;
@@ -103,23 +107,22 @@ function renderizar(dados: Dados, estado: Estado): Map<string, L.Marker> {
   );
   renderizarSemPreco(faltando, marcadores, estado.combustivel);
 
-  tituloLista.textContent = `${NOMES_COMBUSTIVEL[estado.combustivel]} · ${
-    estado.cidade ?? "toda a Baixada"
-  }`;
+  const onde = estado.cidade ?? "toda a Baixada";
+  const barato = estado.combustivel.startsWith("gasolina") ? "mais barata" : "mais barato";
+  tituloLista.textContent = `${NOMES_COMBUSTIVEL[estado.combustivel]} ${barato} · ${onde}`;
+  renderizarDestaque(ordenados[0], estado, marcadores);
 
   const resumo = resumir(ordenados, estado.combustivel);
-  const quantos = `${ordenados.length} ${
-    ordenados.length === 1 ? "posto com preço" : "postos com preço"
-  }, do mais barato ao mais caro.`;
+  const quantos = `${ordenados.length} ${ordenados.length === 1 ? "posto" : "postos"} com preço`;
   resumoEl.innerHTML = resumo
-    ? `${quantos} A diferença entre o primeiro e o último é de <strong>${formatarPreco(
+    ? `${quantos}. Do mais barato ao mais caro, a diferença é de <strong>${formatarPreco(
         resumo.diferenca,
       )}</strong>${
         resumo.economiaTanque !== null
           ? ` por litro, ou <strong>${formatarPreco(resumo.economiaTanque)}</strong> num tanque de ${TANQUE_LITROS} litros.`
           : "."
       }`
-    : quantos;
+    : `${quantos}.`;
 
   if (ordenados.length === 0) {
     const vazio = document.createElement("li");
@@ -130,18 +133,20 @@ function renderizar(dados: Dados, estado: Estado): Map<string, L.Marker> {
   }
 
   listaEl.replaceChildren(
-    ...ordenados.map((posto) => {
+    ...ordenados.slice(1).map((posto) => {
       const preco = posto.precos[estado.combustivel]!;
       const marcador = marcadores.get(posto.cnpj);
       const item = linhaDoPosto(
         marcador,
-        `<span class="item__preco">${formatarPreco(preco.valor)}</span>
-        <span class="item__nome">${escapar(titulo(posto.nome))}</span>
-        <span class="item__endereco">${escapar(
-          titulo(`${posto.endereco.logradouro}, ${posto.endereco.numero}`),
-        )} · ${escapar(posto.endereco.municipio)}</span>
-        <span class="item__data">${preco.informado ? '<span class="selo">usuário</span> ' : ""}${origemDoPreco(preco)}</span>
-        ${marcador ? "" : '<span class="item__aviso">Sem localização no mapa</span>'}`,
+        `<span class="item__preco"><small>R$</small>${preco.valor.toFixed(2).replace(".", ",")}</span>
+        <span class="item__nome">${escapar(nomeCurto(posto.nome))}</span>
+        <span class="item__onde">${escapar(
+          [nomeBandeira(posto.bandeira), ondeFica(posto, !estado.cidade)].join(" · "),
+        )}${
+          marcador ? "" : " · sem local no mapa"
+        }</span>
+        <span class="item__data">${preco.informado ? '<span class="selo">usuário</span> ' : ""}${haQuanto(preco.data)}</span>`,
+        `${nomeCurto(posto.nome)}, ${formatarPreco(preco.valor)}`,
       );
       item.className = `item item--${faixas.get(posto.cnpj)}`;
       return item;
@@ -150,17 +155,56 @@ function renderizar(dados: Dados, estado: Estado): Map<string, L.Marker> {
   return marcadores;
 }
 
-function linhaDoPosto(marcador: L.Marker | undefined, conteudo: string): HTMLLIElement {
+function mostrarNoMapa(marcador: L.Marker): void {
+  document.getElementById("mapa")!.scrollIntoView({ block: "nearest" });
+  focar(mapa, marcador);
+}
+
+/** O primeiro do ranking, em destaque: preço grande e o caminho até lá. */
+function renderizarDestaque(
+  posto: Posto | undefined,
+  estado: Estado,
+  marcadores: Map<string, L.Marker>,
+): void {
+  if (!posto) {
+    destaqueEl.innerHTML = `<p class="destaque__rotulo">Sem preço de ${NOMES_COMBUSTIVEL[
+      estado.combustivel
+    ].toLowerCase()} aqui ainda. Viu um preço? Abra o posto no mapa e informe.</p>`;
+    return;
+  }
+  const preco = posto.precos[estado.combustivel]!;
+  const marcador = marcadores.get(posto.cnpj);
+  destaqueEl.innerHTML = `
+    <p class="destaque__preco"><small>R$</small>${preco.valor.toFixed(2).replace(".", ",")}<small>${
+      preco.unidade.includes("m³") ? "/m³" : "/litro"
+    }</small></p>
+    <p class="destaque__nome">${escapar(nomeCurto(posto.nome))}</p>
+    <p class="destaque__onde">${escapar(ondeFica(posto))}</p>
+    <p class="destaque__data">${preco.informado ? '<span class="selo">usuário</span> ' : ""}${escapar(origemDoPreco(preco))}</p>
+    <div class="destaque__acoes">
+      <a class="botao botao--primario" href="${escapar(linkRota(posto))}" target="_blank" rel="noopener">Como chegar</a>
+      ${marcador ? '<button type="button" class="botao botao--secundario" data-ver-no-mapa>Ver no mapa</button>' : ""}
+    </div>`;
+  if (marcador) {
+    destaqueEl
+      .querySelector("[data-ver-no-mapa]")!
+      .addEventListener("click", () => mostrarNoMapa(marcador));
+  }
+}
+
+function linhaDoPosto(
+  marcador: L.Marker | undefined,
+  conteudo: string,
+  rotulo?: string,
+): HTMLLIElement {
   const item = document.createElement("li");
   if (marcador) {
     const botao = document.createElement("button");
     botao.type = "button";
     botao.className = "item__botao";
     botao.innerHTML = conteudo;
-    botao.addEventListener("click", () => {
-      focar(mapa, marcador);
-      document.getElementById("mapa")!.scrollIntoView({ block: "nearest" });
-    });
+    if (rotulo) botao.setAttribute("aria-label", `${rotulo}. Ver no mapa`);
+    botao.addEventListener("click", () => mostrarNoMapa(marcador));
     item.append(botao);
   } else {
     item.innerHTML = `<div class="item__botao">${conteudo}</div>`;
@@ -176,18 +220,17 @@ function renderizarSemPreco(
   semPrecoEl.hidden = postos.length === 0;
   semPrecoResumo.textContent = `${postos.length} ${
     postos.length === 1 ? "posto" : "postos"
-  } sem preço de ${NOMES_COMBUSTIVEL[combustivel].toLowerCase()}. Abra um no mapa para informar`;
+  } sem preço de ${NOMES_COMBUSTIVEL[combustivel].toLowerCase()}`;
   semPrecoLista.replaceChildren(
     ...postos.map((posto) => {
       const marcador = marcadores.get(posto.cnpj);
       const item = linhaDoPosto(
         marcador,
-        `<span class="item__nome">${escapar(titulo(posto.nome))}</span>
-        <span class="item__endereco">${escapar(
-          titulo(`${posto.endereco.logradouro}, ${posto.endereco.numero}`),
-        )} · ${escapar(posto.endereco.municipio)}</span>
-        <span class="item__data">${escapar(nomeBandeira(posto.bandeira))}</span>
-        ${marcador ? "" : '<span class="item__aviso">Sem localização no mapa</span>'}`,
+        `<span class="item__nome">${escapar(nomeCurto(posto.nome))}</span>
+        <span class="item__onde">${escapar(nomeBandeira(posto.bandeira))} · ${escapar(
+          ondeFica(posto),
+        )}${marcador ? "" : " · sem local no mapa"}</span>`,
+        `${nomeCurto(posto.nome)}, sem preço`,
       );
       item.className = "item item--sem-preco";
       return item;

@@ -160,44 +160,146 @@ a:focus-visible,
 }
 
 .lista__titulo {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
+  font: 600 0.8125rem/1.2 var(--texto);
+  color: var(--cinza);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Destaque: o mais barato, como a placa de preço na entrada do posto */
+.destaque {
+  display: grid;
+  gap: 2px;
+  min-height: 228px;
+  margin-bottom: 12px;
+  padding: 16px;
+  border-radius: var(--raio);
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.destaque p {
+  margin: 0;
+}
+
+.destaque__rotulo {
+  color: #c9c4b8;
+}
+
+.destaque__preco {
+  justify-self: start;
+  margin-bottom: 6px !important;
+  padding: 2px 12px 0;
+  border-radius: var(--raio);
+  background: var(--verde);
+  color: #fff;
+  font: 700 3.5rem/1 var(--titulo);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.destaque__preco small {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.destaque__preco small:first-child {
+  margin-right: 4px;
+}
+
+.destaque__preco small:last-child {
+  margin-left: 2px;
+  opacity: 0.8;
+}
+
+.destaque__nome {
   font: 700 1.5rem/1.1 var(--titulo);
 }
 
+.destaque__onde,
+.destaque__data {
+  font-size: 0.875rem;
+  color: #c9c4b8;
+}
+
+.destaque__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid currentColor;
+  border-radius: var(--raio);
+  background: none;
+  color: inherit;
+  font: 700 1rem/1 var(--titulo);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.botao--primario {
+  border-color: var(--amarelo);
+  background: var(--amarelo);
+  color: var(--tinta);
+}
+
+.botao--primario:hover {
+  background: #ffd76e;
+}
+
+.botao--secundario:hover {
+  background: rgb(255 255 255 / 0.1);
+}
 
 .resumo {
-  margin: 0 0 12px;
-  padding: 8px 12px;
-  border-left: 4px solid var(--amarelo);
-  background: #fff;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  min-height: calc(3lh + 16px);
+  margin: 0 0 4px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--cinza);
+  min-height: 2lh;
+}
+
+.resumo strong {
+  color: var(--tinta);
 }
 
 .ranking {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: posicao;
 }
 
 .item {
-  counter-increment: posicao;
   border-bottom: 1px solid #ddd8cc;
 }
 
 .item__botao {
   display: grid;
-  grid-template-columns: 2ch auto 1fr;
+  grid-template-columns: 5.25rem minmax(0, 1fr) auto;
   grid-template-areas:
-    "pos preco nome"
-    "pos preco endereco"
-    "pos preco data"
-    "pos preco aviso";
+    "preco nome data"
+    "preco onde onde";
+  align-items: center;
   column-gap: 12px;
   width: 100%;
-  padding: 10px 4px;
+  min-height: 56px;
+  padding: 8px 4px;
   border: 0;
   background: none;
   color: inherit;
@@ -207,6 +309,7 @@ a:focus-visible,
 
 button.item__botao {
   cursor: pointer;
+  transition: background-color 150ms ease;
 }
 
 button.item__botao:hover {
@@ -218,22 +321,21 @@ button.item__botao:focus-visible {
   outline-offset: -3px;
 }
 
-.item__botao::before {
-  content: counter(posicao);
-  grid-area: pos;
-  font: 600 0.875rem/1.6 var(--titulo);
-  color: var(--cinza);
-  text-align: right;
-}
-
 .item__preco {
   grid-area: preco;
-  align-self: start;
-  padding: 2px 6px;
+  padding: 3px 6px 1px;
   border: 2px solid var(--tinta);
   border-radius: var(--raio);
-  font: 700 1.25rem/1.1 var(--titulo);
+  background: #fff;
+  font: 700 1.375rem/1.1 var(--titulo);
   font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.item__preco small {
+  margin-right: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .item--barato .item__preco {
@@ -249,28 +351,27 @@ button.item__botao:focus-visible {
 
 .item__nome {
   grid-area: nome;
+  overflow: hidden;
   font-weight: 600;
   line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.item__endereco {
-  grid-area: endereco;
-  font-size: 0.875rem;
-}
-
-.item__data,
-.item__aviso {
-  font-size: 0.75rem;
+.item__onde {
+  grid-area: onde;
+  overflow: hidden;
+  font-size: 0.8125rem;
   color: var(--cinza);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .item__data {
   grid-area: data;
-}
-
-.item__aviso {
-  grid-area: aviso;
-  font-style: italic;
+  font-size: 0.75rem;
+  color: var(--cinza);
+  white-space: nowrap;
 }
 
 .ranking__vazio {
@@ -390,7 +491,7 @@ button.item__botao:focus-visible {
 /* Ficha do posto (popup) */
 .ficha h2 {
   margin: 0;
-  font: 700 1.25rem/1.1 var(--titulo);
+  font: 700 1.375rem/1.1 var(--titulo);
 }
 
 .ficha p {
@@ -399,41 +500,65 @@ button.item__botao:focus-visible {
 
 .ficha__bandeira {
   color: var(--cinza);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
-.ficha table {
-  width: 100%;
-  margin-top: 8px;
-  border-collapse: collapse;
+.ficha__preco {
+  display: inline-block;
+  margin: 8px 0 0 !important;
+  padding: 2px 10px 0;
+  border: 2px solid var(--tinta);
+  border-radius: var(--raio);
+  font: 700 2rem/1.1 var(--titulo);
   font-variant-numeric: tabular-nums;
 }
 
-.ficha th,
-.ficha td {
-  padding: 4px 8px 4px 0;
-  border-bottom: 1px solid #ddd8cc;
-  text-align: left;
+.ficha__preco--barato {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: #fff;
 }
 
-.ficha thead th {
-  font-size: 0.75rem;
+.ficha__preco--medio {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.ficha__origem,
+.ficha__endereco {
+  font-size: 0.8125rem;
   color: var(--cinza);
-  font-weight: 600;
 }
 
-.ficha tbody th {
-  font-weight: 400;
+.ficha__rota {
+  display: flex;
+  width: 100%;
+  margin: 10px 0 8px;
 }
 
-.ficha tr.destaque td:nth-child(2) {
-  font-weight: 600;
+.leaflet-container a.ficha__rota {
+  color: var(--tinta);
+}
+
+.ficha__outros {
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ficha__outros li {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px solid #ece8de;
 }
 
 .ficha__aviso {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   color: var(--cinza);
 }
 
@@ -482,16 +607,11 @@ button.item__botao:focus-visible {
 }
 
 .item--sem-preco .item__botao {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "nome"
-    "endereco"
-    "data"
-    "aviso";
-}
-
-.item--sem-preco .item__botao::before {
-  content: none;
+    "onde";
+  min-height: 48px;
 }
 
 /* Preços informados por usuários */

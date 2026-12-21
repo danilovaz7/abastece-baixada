@@ -14,7 +14,8 @@ import {
   haQuanto,
   formatarEndereco,
   formatarPreco,
-  titulo,
+  linkRota,
+  nomeCurto,
 } from "./dados";
 
 const CENTRO_BAIXADA: L.LatLngExpression = [-23.955, -46.33];
@@ -38,34 +39,36 @@ function icone(posto: Posto, combustivel: Combustivel, faixa: Faixa | undefined)
   });
 }
 
-function popup(posto: Posto, destaque: Combustivel): string {
-  const linhas = (Object.keys(NOMES_COMBUSTIVEL) as Combustivel[])
-    .filter((c) => posto.precos[c])
+function popup(posto: Posto, destaque: Combustivel, faixa?: Faixa): string {
+  const preco = posto.precos[destaque];
+  const outros = (Object.keys(NOMES_COMBUSTIVEL) as Combustivel[])
+    .filter((c) => c !== destaque && posto.precos[c])
     .map((c) => {
       const p = posto.precos[c]!;
-      const classe = c === destaque ? ' class="destaque"' : "";
-      const origem = p.informado
-        ? `<span class="selo">usuário</span> ${haQuanto(p.data)}`
-        : `ANP ${formatarData(p.data)}`;
-      return `<tr${classe}><th scope="row">${NOMES_COMBUSTIVEL[c]}</th><td>${formatarPreco(p.valor)}</td><td>${origem}</td></tr>`;
+      return `<li><span>${NOMES_COMBUSTIVEL[c]}</span><strong>${formatarPreco(p.valor)}</strong></li>`;
     })
     .join("");
   const aviso = posto.local ? AVISO_PRECISAO[posto.local.precisao] : undefined;
+  const temPreco = Object.keys(posto.precos).length > 0;
   return `
     <article class="ficha">
-      <h2>${escapar(titulo(posto.nome))}</h2>
+      <h2>${escapar(nomeCurto(posto.nome))}</h2>
       <p class="ficha__bandeira">${escapar(nomeBandeira(posto.bandeira))}</p>
-      <p>${escapar(formatarEndereco(posto))}</p>
       ${
-        linhas
-          ? `<table>
-        <thead><tr><th scope="col">Combustível</th><th scope="col">Preço</th><th scope="col">Fonte</th></tr></thead>
-        <tbody>${linhas}</tbody>
-      </table>`
-          : '<p class="ficha__sem-preco">A ANP não pesquisou preços deste posto nas últimas 4 semanas. Sabe o preço? Informe abaixo.</p>'
+        preco
+          ? `<p class="ficha__preco ficha__preco--${faixa ?? "caro"}">${formatarPreco(preco.valor)}</p>
+      <p class="ficha__origem">${NOMES_COMBUSTIVEL[destaque]} · ${
+        preco.informado
+          ? `<span class="selo">usuário</span> ${haQuanto(preco.data)}`
+          : `ANP, coleta em ${formatarData(preco.data)}`
+      }</p>`
+          : `<p class="ficha__sem-preco">Sem preço de ${NOMES_COMBUSTIVEL[destaque].toLowerCase()} nas últimas semanas.</p>`
       }
+      <a class="botao botao--primario ficha__rota" href="${escapar(linkRota(posto))}" target="_blank" rel="noopener">Como chegar</a>
+      ${outros ? `<ul class="ficha__outros" aria-label="Outros combustíveis">${outros}</ul>` : ""}
+      <p class="ficha__endereco">${escapar(formatarEndereco(posto))}</p>
+      ${formularioInformar(posto, destaque, !temPreco)}
       <p class="ficha__aviso">${aviso ? `${aviso} ` : ""}<a href="${escapar(linkCorrecao(posto))}" target="_blank" rel="noopener">Local errado ou posto fechado?</a></p>
-      ${formularioInformar(posto, destaque, !linhas)}
     </article>`;
 }
 
@@ -144,10 +147,10 @@ export function desenharPostos(
     const marcador = L.marker(ponto, {
       icon: ICONE_SEM_PRECO,
       zIndexOffset: -1000,
-      title: `${titulo(posto.nome)}: sem preço de ${NOMES_COMBUSTIVEL[combustivel].toLowerCase()}`,
+      title: `${nomeCurto(posto.nome)}: sem preço de ${NOMES_COMBUSTIVEL[combustivel].toLowerCase()}`,
       keyboard: true,
     })
-      .bindPopup(popup(posto, combustivel), { maxWidth: 320 })
+      .bindPopup(popup(posto, combustivel), { maxWidth: 300 })
       .addTo(camada);
     marcadores.set(posto.cnpj, marcador);
   }
@@ -160,10 +163,10 @@ export function desenharPostos(
       icon: icone(posto, combustivel, faixa),
       zIndexOffset: faixa ? CAMADA_POR_FAIXA[faixa] : 0,
       riseOnHover: true,
-      title: `${titulo(posto.nome)}: ${formatarPreco(posto.precos[combustivel]!.valor)}`,
+      title: `${nomeCurto(posto.nome)}: ${formatarPreco(posto.precos[combustivel]!.valor)}`,
       keyboard: true,
     })
-      .bindPopup(popup(posto, combustivel), { maxWidth: 320 })
+      .bindPopup(popup(posto, combustivel, faixa), { maxWidth: 300 })
       .addTo(camada);
     marcadores.set(posto.cnpj, marcador);
   }
@@ -173,6 +176,8 @@ export function desenharPostos(
 
 export function focar(mapa: L.Map, marcador: L.Marker): void {
   const animar = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  mapa.closePopup();
+  // Abre o balão só depois de o mapa parar, para o ajuste automático caber o balão na tela.
+  mapa.once("moveend", () => marcador.openPopup());
   mapa.setView(marcador.getLatLng(), Math.max(mapa.getZoom(), 15), { animate: animar });
-  marcador.openPopup();
 }
