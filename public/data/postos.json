@@ -4,7 +4,11 @@
   "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas",
   "credito": "Dados: Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
  },
- "geradoEm": "2026-12-21T17:49:45+00:00",
+ "geocodificacao": {
+  "nome": "Nominatim / OpenStreetMap",
+  "credito": "Localização: © colaboradores do OpenStreetMap (ODbL)"
+ },
+ "geradoEm": "2026-12-21T18:00:09+00:00",
  "semanas": [
   {
    "inicio": "2026-12-13",
@@ -59,6 +63,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.882121,
+    "lon": -46.4185,
+    "precisao": "rua"
    }
   },
   {
@@ -96,6 +105,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.926552,
+    "lon": -46.405093,
+    "precisao": "rua"
    }
   },
   {
@@ -133,6 +147,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.892585,
+    "lon": -46.428199,
+    "precisao": "rua"
    }
   },
   {
@@ -160,6 +179,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.887224,
+    "lon": -46.429541,
+    "precisao": "rua"
    }
   },
   {
@@ -197,6 +221,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.877323,
+    "lon": -46.424722,
+    "precisao": "rua"
    }
   },
   {
@@ -234,6 +263,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.887224,
+    "lon": -46.429541,
+    "precisao": "rua"
    }
   },
   {
@@ -266,6 +300,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.877323,
+    "lon": -46.424722,
+    "precisao": "rua"
    }
   },
   {
@@ -303,6 +342,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.882012,
+    "lon": -46.421116,
+    "precisao": "endereco"
    }
   },
   {
@@ -335,6 +379,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.969484,
+    "lon": -46.279377,
+    "precisao": "rua"
    }
   },
   {
@@ -362,6 +411,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.962766,
+    "lon": -46.276301,
+    "precisao": "bairro"
    }
   },
   {
@@ -394,6 +448,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.969849,
+    "lon": -46.253273,
+    "precisao": "rua"
    }
   },
   {
@@ -431,6 +490,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.967112,
+    "lon": -46.24273,
+    "precisao": "bairro"
    }
   },
   {
@@ -463,6 +527,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -24.00803,
+    "lon": -46.27516,
+    "precisao": "rua"
    }
   },
   {
@@ -500,6 +569,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.980685,
+    "lon": -46.204171,
+    "precisao": "rua"
    }
   },
   {
@@ -537,6 +611,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.993005,
+    "lon": -46.255978,
+    "precisao": "rua"
    }
   },
   {
@@ -574,6 +653,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.974025,
+    "lon": -46.219282,
+    "precisao": "rua"
    }
   },
   {
@@ -611,6 +695,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.990548,
+    "lon": -46.259573,
+    "precisao": "rua"
    }
   },
   {
@@ -648,6 +737,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.937674,
+    "lon": -46.189316,
+    "precisao": "rua"
    }
   },
   {
@@ -685,6 +779,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.943215,
+    "lon": -46.329885,
+    "precisao": "rua"
    }
   },
   {
@@ -722,6 +821,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.944654,
+    "lon": -46.335158,
+    "precisao": "rua"
    }
   },
   {
@@ -754,6 +858,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.971079,
+    "lon": -46.302127,
+    "precisao": "rua"
    }
   },
   {
@@ -791,6 +900,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.959288,
+    "lon": -46.338161,
+    "precisao": "rua"
    }
   },
   {
@@ -823,6 +937,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.96041,
+    "lon": -46.335144,
+    "precisao": "rua"
    }
   },
   {
@@ -855,6 +974,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.956275,
+    "lon": -46.315931,
+    "precisao": "rua"
    }
   },
   {
@@ -892,6 +1016,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.945819,
+    "lon": -46.321646,
+    "precisao": "rua"
    }
   },
   {
@@ -924,6 +1053,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.940873,
+    "lon": -46.323012,
+    "precisao": "rua"
    }
   },
   {
@@ -961,6 +1095,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.989862,
+    "lon": -46.299454,
+    "precisao": "rua"
    }
   },
   {
@@ -988,6 +1127,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.965393,
+    "lon": -46.31668,
+    "precisao": "rua"
    }
   },
   {
@@ -1025,6 +1169,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.976944,
+    "lon": -46.311576,
+    "precisao": "endereco"
    }
   },
   {
@@ -1057,6 +1206,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.971079,
+    "lon": -46.302127,
+    "precisao": "rua"
    }
   },
   {
@@ -1089,6 +1243,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-16"
     }
+   },
+   "local": {
+    "lat": -23.935055,
+    "lon": -46.361989,
+    "precisao": "rua"
    }
   },
   {
@@ -1126,6 +1285,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.932192,
+    "lon": -46.336387,
+    "precisao": "rua"
    }
   },
   {
@@ -1163,6 +1327,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.938766,
+    "lon": -46.324633,
+    "precisao": "endereco"
    }
   },
   {
@@ -1195,6 +1364,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-07"
     }
+   },
+   "local": {
+    "lat": -23.941672,
+    "lon": -46.324998,
+    "precisao": "rua"
    }
   },
   {
@@ -1227,6 +1401,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-07"
     }
+   },
+   "local": {
+    "lat": -23.929445,
+    "lon": -46.343031,
+    "precisao": "rua"
    }
   },
   {
@@ -1264,6 +1443,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.960871,
+    "lon": -46.407563,
+    "precisao": "rua"
    }
   },
   {
@@ -1301,6 +1485,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.965136,
+    "lon": -46.391553,
+    "precisao": "rua"
    }
   },
   {
@@ -1338,6 +1527,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.982936,
+    "lon": -46.393116,
+    "precisao": "rua"
    }
   },
   {
@@ -1370,6 +1564,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.948925,
+    "lon": -46.412649,
+    "precisao": "rua"
    }
   },
   {
@@ -1407,7 +1606,8 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
-   }
+   },
+   "local": null
   },
   {
    "cnpj": "18018789000173",
@@ -1434,6 +1634,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.964976,
+    "lon": -46.391263,
+    "precisao": "rua"
    }
   },
   {
@@ -1466,6 +1671,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.950654,
+    "lon": -46.397589,
+    "precisao": "rua"
    }
   },
   {
@@ -1498,6 +1708,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.968946,
+    "lon": -46.375117,
+    "precisao": "rua"
    }
   },
   {
@@ -1530,6 +1745,11 @@
      "unidade": "R$ / litro",
      "data": "2026-12-14"
     }
+   },
+   "local": {
+    "lat": -23.963227,
+    "lon": -46.375109,
+    "precisao": "rua"
    }
   }
  ]

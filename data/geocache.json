@@ -1,0 +1,218 @@
+{
+ "00135799000123|AVENIDA ANA COSTA|341|SANTOS": {
+  "lat": -23.943215,
+  "lon": -46.329885,
+  "precisao": "rua"
+ },
+ "00496527000159|AVENIDA DR CLAUDIO L DA COSTA|291|SANTOS": {
+  "lat": -23.944654,
+  "lon": -46.335158,
+  "precisao": "rua"
+ },
+ "01115249000105|AVENIDA SANTOS DUMONT|3215|GUARUJA": {
+  "lat": -23.969484,
+  "lon": -46.279377,
+  "precisao": "rua"
+ },
+ "01277960000166|AVENIDA AFONSO PENA|227|SANTOS": {
+  "lat": -23.971079,
+  "lon": -46.302127,
+  "precisao": "rua"
+ },
+ "01610689000139|RUA PROF IDALINO PINEZ|825|GUARUJA": {
+  "lat": -23.962766,
+  "lon": -46.276301,
+  "precisao": "bairro"
+ },
+ "02414807000104|AVENIDA DOUTOR BERNARDINO DE CAMPOS|642|SANTOS": {
+  "lat": -23.959288,
+  "lon": -46.338161,
+  "precisao": "rua"
+ },
+ "02839196000138|AVENIDA GENERAL FRANCISCO GLICERIO|369|SANTOS": {
+  "lat": -23.96041,
+  "lon": -46.335144,
+  "precisao": "rua"
+ },
+ "03542311000170|RUA CONSELHEIRO RODRIGUES ALVES|385|SANTOS": {
+  "lat": -23.956275,
+  "lon": -46.315931,
+  "precisao": "rua"
+ },
+ "04550260000191|MARTINS FONTES|1572|SAO VICENTE": {
+  "lat": -23.960871,
+  "lon": -46.407563,
+  "precisao": "rua"
+ },
+ "05740272000141|AVENIDA CONSELHEIRO NEBIAS|243|SANTOS": {
+  "lat": -23.945819,
+  "lon": -46.321646,
+  "precisao": "rua"
+ },
+ "06035790000127|AVENIDA CAPITAO-MOR AGUIAR|10|SAO VICENTE": {
+  "lat": -23.965136,
+  "lon": -46.391553,
+  "precisao": "rua"
+ },
+ "06982204000151|RUA NOVE|139|GUARUJA": {
+  "lat": -23.969849,
+  "lon": -46.253273,
+  "precisao": "rua"
+ },
+ "07879857000172|RUA DA CONSTITUICAO|454|SANTOS": {
+  "lat": -23.940873,
+  "lon": -46.323012,
+  "precisao": "rua"
+ },
+ "08521038000111|AVENIDA ALMIRANTE SALDANHA DA GAMA|200|SANTOS": {
+  "lat": -23.989862,
+  "lon": -46.299454,
+  "precisao": "rua"
+ },
+ "09005834000164|AVENIDA PEDRO LESSA|1000|SANTOS": {
+  "lat": -23.965393,
+  "lon": -46.31668,
+  "precisao": "rua"
+ },
+ "09165024000175|AVENIDA TUPINIQUINS|1206|SAO VICENTE": {
+  "lat": -23.982936,
+  "lon": -46.393116,
+  "precisao": "rua"
+ },
+ "09345937000173|RUA OLYMPIA SAMPAIO|14|GUARUJA": {
+  "lat": -23.967112,
+  "lon": -46.24273,
+  "precisao": "bairro"
+ },
+ "10203539000100|RUA ALEXANDRE MARTINS|61|SANTOS": {
+  "lat": -23.976944,
+  "lon": -46.311576,
+  "precisao": "endereco"
+ },
+ "10317892000102|AVENIDA DOS CAICARAS|1085|GUARUJA": {
+  "lat": -24.00803,
+  "lon": -46.27516,
+  "precisao": "rua"
+ },
+ "10517064000118|RUA AFONSO PENA|240|SANTOS": {
+  "lat": -23.971079,
+  "lon": -46.302127,
+  "precisao": "rua"
+ },
+ "10559732000170|RUA FREI GASPAR|3304|SAO VICENTE": {
+  "lat": -23.948925,
+  "lon": -46.412649,
+  "precisao": "rua"
+ },
+ "11011703000131|RUA SAO PAULO|295|CUBATAO": {
+  "lat": -23.882121,
+  "lon": -46.4185,
+  "precisao": "rua"
+ },
+ "11063356000190|AVENIDA NOSSA SENHORA DE FATIMA|673|SANTOS": {
+  "lat": -23.935055,
+  "lon": -46.361989,
+  "precisao": "rua"
+ },
+ "11102705000136|RUA VISCONDE DE SAO LEOPOLDO|350|SANTOS": {
+  "lat": -23.932192,
+  "lon": -46.336387,
+  "precisao": "rua"
+ },
+ "12231424000146|RUA BRAZ CUBAS|143|SANTOS": {
+  "lat": -23.938766,
+  "lon": -46.324633,
+  "precisao": "endereco"
+ },
+ "12699197000188|RUA BENJAMIM CONSTANT|230|SAO VICENTE": null,
+ "14671040000170|RUA MARIA ALZIRA DA CONCEICAO|8|GUARUJA": {
+  "lat": -23.980685,
+  "lon": -46.204171,
+  "precisao": "rua"
+ },
+ "15181252000131|RUA WASHINGTON|691|GUARUJA": {
+  "lat": -23.993005,
+  "lon": -46.255978,
+  "precisao": "rua"
+ },
+ "15706515000189|AVENIDA NOSSA SENHORA DE FATIMA|168|CUBATAO": {
+  "lat": -23.926552,
+  "lon": -46.405093,
+  "precisao": "rua"
+ },
+ "15763107000169|RUA BRAZ CUBAS|181|SANTOS": {
+  "lat": -23.941672,
+  "lon": -46.324998,
+  "precisao": "rua"
+ },
+ "17860937000130|AVENIDA DOM PEDRO I|941|GUARUJA": {
+  "lat": -23.974025,
+  "lon": -46.219282,
+  "precisao": "rua"
+ },
+ "17934145000162|AVENIDA MARTINS FONTES|975|SANTOS": {
+  "lat": -23.929445,
+  "lon": -46.343031,
+  "precisao": "rua"
+ },
+ "18018789000173|RUA JACOB EMERICK|569|SAO VICENTE": {
+  "lat": -23.964976,
+  "lon": -46.391263,
+  "precisao": "rua"
+ },
+ "18018790000106|AVENIDA PUGLISI|550|GUARUJA": {
+  "lat": -23.990548,
+  "lon": -46.259573,
+  "precisao": "rua"
+ },
+ "19809830000192|AVENIDA MARTINS FONTES|649|CUBATAO": {
+  "lat": -23.892585,
+  "lon": -46.428199,
+  "precisao": "rua"
+ },
+ "21470837000174|AVENIDA BIDU SAYAO|780|GUARUJA": {
+  "lat": -23.937674,
+  "lon": -46.189316,
+  "precisao": "rua"
+ },
+ "21776643000100|AVENIDA DOUTOR AUGUSTO SEVERO|880|SAO VICENTE": {
+  "lat": -23.950654,
+  "lon": -46.397589,
+  "precisao": "rua"
+ },
+ "27091038000173|AVENIDA JOAQUIM MIGUEL COUTO|1170|CUBATAO": {
+  "lat": -23.887224,
+  "lon": -46.429541,
+  "precisao": "rua"
+ },
+ "44683198000120|AVENIDA PRESIDENTE WILSON|1290|SAO VICENTE": {
+  "lat": -23.968946,
+  "lon": -46.375117,
+  "precisao": "rua"
+ },
+ "45543915033004|AVENIDA PREFEITO JOSE MONTEIRO|1045|SAO VICENTE": {
+  "lat": -23.963227,
+  "lon": -46.375109,
+  "precisao": "rua"
+ },
+ "46480414000166|AVENIDA NOVE DE ABRIL|2590|CUBATAO": {
+  "lat": -23.877323,
+  "lon": -46.424722,
+  "precisao": "rua"
+ },
+ "47489273000105|AVENIDA JOAQUIM MIGUEL COUTO|619|CUBATAO": {
+  "lat": -23.887224,
+  "lon": -46.429541,
+  "precisao": "rua"
+ },
+ "47497565000190|AVENIDA NOVE DE ABRIL|2916|CUBATAO": {
+  "lat": -23.877323,
+  "lon": -46.424722,
+  "precisao": "rua"
+ },
+ "47498829000120|AVENIDA NOVE DE ABRIL|1845|CUBATAO": {
+  "lat": -23.882012,
+  "lon": -46.421116,
+  "precisao": "endereco"
+ }
+}
