@@ -14,7 +14,22 @@
       <h1 class="marca">Abastece <span>Baixada</span></h1>
       <p class="atualizacao" id="atualizacao" aria-live="polite">Carregando preços…</p>
     </header>
+    <nav class="filtros" aria-label="Filtros">
+      <fieldset class="grupo">
+        <legend>Combustível</legend>
+        <div class="opcoes" id="combustiveis"></div>
+      </fieldset>
+      <fieldset class="grupo">
+        <legend>Cidade</legend>
+        <div class="opcoes" id="cidades"></div>
+      </fieldset>
+    </nav>
     <main class="conteudo">
+      <section class="lista" aria-labelledby="titulo-lista">
+        <h2 id="titulo-lista" class="lista__titulo">Mais baratos</h2>
+        <p class="lista__sub">Do mais barato ao mais caro, entre os postos pesquisados pela ANP.</p>
+        <ol id="ranking" class="ranking"></ol>
+      </section>
       <div id="mapa" class="mapa" role="region" aria-label="Mapa dos postos"></div>
     </main>
     <footer class="rodape">

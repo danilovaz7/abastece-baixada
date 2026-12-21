@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { type Posto, faixasDePreco, formatarData, formatarPreco, titulo } from "./dados";
+import {
+  type Posto,
+  combustiveisDisponiveis,
+  faixasDePreco,
+  formatarData,
+  formatarPreco,
+  ranking,
+  titulo,
+} from "./dados";
 
 function posto(cnpj: string, gasolina?: number): Posto {
   return {
@@ -59,5 +67,31 @@ describe("formatação", () => {
     expect(titulo("AVENIDA DOUTOR BERNARDINO DE CAMPOS")).toBe(
       "Avenida Doutor Bernardino de Campos",
     );
+  });
+});
+
+describe("ranking", () => {
+  const santos = (cnpj: string, v: number, data = "2026-12-14") => ({
+    ...posto(cnpj, v),
+    precos: { gasolina_comum: { valor: v, unidade: "R$ / litro", data } },
+  });
+  const guaruja = (cnpj: string, v: number) => {
+    const p = santos(cnpj, v);
+    return { ...p, endereco: { ...p.endereco, municipio: "Guarujá" } };
+  };
+
+  it("ordena do mais barato ao mais caro e filtra a cidade", () => {
+    const postos = [santos("a", 6.5), guaruja("b", 6.1), santos("c", 6.2), posto("d")];
+    expect(ranking(postos, "gasolina_comum", null).map((p) => p.cnpj)).toEqual(["b", "c", "a"]);
+    expect(ranking(postos, "gasolina_comum", "Santos").map((p) => p.cnpj)).toEqual(["c", "a"]);
+  });
+
+  it("no empate, a coleta mais recente vem primeiro", () => {
+    const postos = [santos("antigo", 6.2, "2026-12-01"), santos("novo", 6.2, "2026-12-14")];
+    expect(ranking(postos, "gasolina_comum", null)[0].cnpj).toBe("novo");
+  });
+
+  it("lista só os combustíveis que existem nos dados", () => {
+    expect(combustiveisDisponiveis([santos("a", 6)])).toEqual(["gasolina_comum"]);
   });
 });
