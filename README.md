@@ -46,8 +46,20 @@ A ANP não informa coordenadas. O endereço de cada posto é geocodificado pelo
 de 1 consulta por segundo. Os resultados ficam em `data/geocache.json`, então só postos novos geram
 consultas.
 
+Depois, cada posto é encaixado no ponto exato do posto mapeado no OpenStreetMap
+(`amenity=fuel`), quando há um que bata: mesma rua (com o número, se houver), ou a mesma bandeira a
+menos de 400 m. Cada posto do OSM vai para no máximo um posto da ANP. A lista de postos do OSM vem
+do Nominatim e fica em cache por 30 dias em `data/osm_postos.json`. Os postos do OSM que não casam
+com nenhum posto da ANP ficam em `data/osm_sem_par.json` para revisão: podem estar fechados ou ter
+outro CNPJ, por isso não entram no mapa. O OSM tem menos postos que o cadastro da ANP, então ele só
+corrige posições; a lista de postos continua sendo a da ANP.
+
+Postos que caem exatamente no mesmo ponto (centro da mesma rua) aparecem em círculo ao redor dele,
+para um marcador não esconder o outro.
+
 Cada posto recebe `local.precisao`:
 
+- `posto`: ponto do posto mapeado no OpenStreetMap;
 - `endereco`: o próprio posto ou o prédio foi encontrado;
 - `rua`: centro da rua certa na cidade certa (pode ficar longe do número em avenidas longas);
 - `bairro`: só o bairro foi encontrado;
@@ -55,6 +67,10 @@ Cada posto recebe `local.precisao`:
   `{"CNPJ": {"lat": -23.96, "lon": -46.33}}`. Tem prioridade sobre o resto.
 
 Postos sem localização ficam com `local: null` e aparecem no fim da execução.
+
+Correções vindas do público chegam pelo link "Local errado ou posto fechado?" do balão e "Falta um
+posto?" do rodapé, que abrem o formulário `.github/ISSUE_TEMPLATE/posto.yml` no GitHub. A correção
+se aplica em `data/geo_manual.json`.
 
 Linhas com CNPJ, preço, data ou endereço inválidos são descartadas e contadas no campo
 `descartes` de `public/data/postos.json`.

@@ -8,7 +8,9 @@ import {
   escapar,
   faixasDePreco,
   nomeBandeira,
+  espalhar,
   formatarData,
+  linkCorrecao,
   haQuanto,
   formatarEndereco,
   formatarPreco,
@@ -62,7 +64,7 @@ function popup(posto: Posto, destaque: Combustivel): string {
       </table>`
           : '<p class="ficha__sem-preco">A ANP não pesquisou preços deste posto nas últimas 4 semanas. Sabe o preço? Informe abaixo.</p>'
       }
-      ${aviso ? `<p class="ficha__aviso">${aviso}</p>` : ""}
+      <p class="ficha__aviso">${aviso ? `${aviso} ` : ""}<a href="${escapar(linkCorrecao(posto))}" target="_blank" rel="noopener">Local errado ou posto fechado?</a></p>
       ${formularioInformar(posto, destaque, !linhas)}
     </article>`;
 }
@@ -132,11 +134,12 @@ export function desenharPostos(
   semPreco: Posto[] = [],
 ): Map<string, L.Marker> {
   camada.clearLayers();
+  const posicoes = espalhar([...postos.filter((p) => p.precos[combustivel]), ...semPreco]);
   const marcadores = new Map<string, L.Marker>();
   const pontos: L.LatLngExpression[] = [];
   for (const posto of semPreco) {
-    if (!posto.local) continue;
-    const ponto: L.LatLngExpression = [posto.local.lat, posto.local.lon];
+    const ponto = posicoes.get(posto.cnpj);
+    if (!ponto) continue;
     pontos.push(ponto);
     const marcador = L.marker(ponto, {
       icon: ICONE_SEM_PRECO,
@@ -149,8 +152,8 @@ export function desenharPostos(
     marcadores.set(posto.cnpj, marcador);
   }
   for (const posto of postos) {
-    if (!posto.local || !posto.precos[combustivel]) continue;
-    const ponto: L.LatLngExpression = [posto.local.lat, posto.local.lon];
+    const ponto = posicoes.get(posto.cnpj);
+    if (!ponto || !posto.precos[combustivel]) continue;
     pontos.push(ponto);
     const faixa = faixas.get(posto.cnpj);
     const marcador = L.marker(ponto, {

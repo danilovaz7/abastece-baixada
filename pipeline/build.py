@@ -19,12 +19,15 @@ import pandas as pd
 
 from pipeline.anp import PAGINA_LPC, Semana, ler_planilha, links_semanais, montar_postos, normalizar
 from pipeline.cadastro import URL_CADASTRO, ler_cadastro, unir
-from pipeline.geocode import Geocodificador, buscador_nominatim
+from pipeline.geocode import Geocodificador, buscador_nominatim, sem_acento
+from pipeline.osm import aplicar, buscador_caixas, carregar
 
 USER_AGENT = "abastece-baixada/0.1 (+https://github.com/danilovaz7/abastece-baixada)"
 TENTATIVAS = 3
 CACHE_GEO = Path("data/geocache.json")
 GEO_MANUAL = Path("data/geo_manual.json")
+CACHE_OSM = Path("data/osm_postos.json")
+OSM_SEM_PAR = Path("data/osm_sem_par.json")
 
 
 def baixar(url: str) -> bytes:
@@ -65,6 +68,17 @@ def gerar(semanas: int) -> dict:
     for posto in postos:
         posto["local"] = geo.localizar(posto)
     geo.salvar()
+
+    print("Encaixando os postos no ponto exato do OpenStreetMap", file=sys.stderr)
+    estacoes = carregar(CACHE_OSM, buscador_caixas(USER_AGENT))
+    sobras = aplicar(postos, estacoes)
+    cidades = {sem_acento(p["endereco"]["municipio"]) for p in postos}
+    sem_par = [e for e in sobras if sem_acento(e["cidade"]) in cidades]
+    # Postos do OSM sem par no cadastro da ANP: podem estar fechados ou com outro CNPJ.
+    # Ficam numa lista para revisão manual; não vão para o mapa.
+    OSM_SEM_PAR.write_text(
+        json.dumps(sem_par, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
     return {
         "fonte": {
             "nome": "ANP - Levantamento de Preços de Combustíveis",
@@ -76,7 +90,7 @@ def gerar(semanas: int) -> dict:
             "url": URL_CADASTRO,
         },
         "geocodificacao": {
-            "nome": "Nominatim / OpenStreetMap",
+            "nome": "OpenStreetMap (postos mapeados) e Nominatim (endereços)",
             "credito": "Localização: © colaboradores do OpenStreetMap (ODbL)",
         },
         "geradoEm": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -114,6 +128,8 @@ def main() -> int:
     sem_local = [p for p in dados["postos"] if not p["local"]]
     precisao = Counter(p["local"]["precisao"] for p in dados["postos"] if p["local"])
     print(f"Localização: {dict(precisao)}; sem localização: {len(sem_local)}", file=sys.stderr)
+    sem_par = json.loads(OSM_SEM_PAR.read_text("utf-8"))
+    print(f"Postos do OSM sem par na ANP: {len(sem_par)} (ver {OSM_SEM_PAR})", file=sys.stderr)
     for p in sem_local:
         e = p["endereco"]
         print(f"  {p['cnpj']} {e['logradouro']}, {e['numero']} - {e['municipio']}", file=sys.stderr)

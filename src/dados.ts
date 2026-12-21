@@ -5,7 +5,7 @@ export type Combustivel =
   | "diesel_s10"
   | "gnv";
 
-export type Precisao = "endereco" | "rua" | "bairro" | "manual";
+export type Precisao = "posto" | "endereco" | "rua" | "bairro" | "manual";
 
 export interface Preco {
   valor: number;
@@ -247,4 +247,48 @@ export function origemDoPreco(preco: Preco, agora = new Date()): string {
   if (!preco.informado) return `Coleta ANP em ${formatarData(preco.data)}`;
   const q = preco.informado.quantos;
   return `Informado por ${q === 1 ? "usuário" : `${q} usuários`} ${haQuanto(preco.data, agora)}`;
+}
+
+/**
+ * Postos que caem exatamente no mesmo ponto (centro da mesma rua ou bairro) ficam
+ * em círculo ao redor dele, para nenhum marcador esconder outro.
+ */
+export function espalhar(postos: Posto[], raio = 0.0003): Map<string, [number, number]> {
+  const grupos = new Map<string, Posto[]>();
+  for (const p of postos) {
+    if (!p.local) continue;
+    const chave = `${p.local.lat},${p.local.lon}`;
+    const grupo = grupos.get(chave);
+    if (grupo) grupo.push(p);
+    else grupos.set(chave, [p]);
+  }
+  const pontos = new Map<string, [number, number]>();
+  for (const grupo of grupos.values()) {
+    grupo.sort((a, b) => a.cnpj.localeCompare(b.cnpj));
+    grupo.forEach((p, i) => {
+      const { lat, lon } = p.local!;
+      if (grupo.length === 1) {
+        pontos.set(p.cnpj, [lat, lon]);
+        return;
+      }
+      const angulo = (2 * Math.PI * i) / grupo.length;
+      const escala = 1 / Math.cos((lat * Math.PI) / 180);
+      pontos.set(p.cnpj, [lat + raio * Math.cos(angulo), lon + raio * Math.sin(angulo) * escala]);
+    });
+  }
+  return pontos;
+}
+
+const REPOSITORIO = "https://github.com/danilovaz7/abastece-baixada";
+
+/** Link para avisar de local errado, posto fechado ou posto que falta (formulário no GitHub). */
+export function linkCorrecao(posto?: Posto): string {
+  const params = new URLSearchParams({ template: "posto.yml" });
+  if (posto) {
+    params.set("title", `Correção: ${titulo(posto.nome)}`);
+    params.set("posto", `${titulo(posto.nome)} (CNPJ ${posto.cnpj}), ${formatarEndereco(posto)}`);
+  } else {
+    params.set("title", "Posto faltando");
+  }
+  return `${REPOSITORIO}/issues/new?${params}`;
 }

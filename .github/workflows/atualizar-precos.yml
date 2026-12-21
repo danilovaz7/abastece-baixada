@@ -39,7 +39,7 @@ jobs:
           PY
       - name: Commit se mudou
         run: |
-          git add public/data/postos.json data/geocache.json
+          git add public/data/postos.json data/geocache.json data/osm_postos.json data/osm_sem_par.json
           if git diff --cached --quiet; then
             echo "Sem mudanças"
             exit 0
