@@ -62,7 +62,12 @@ function popup(posto: Posto, destaque: Combustivel, faixa?: Faixa): string {
         preco.informado
           ? `<span class="selo">usuário</span> ${haQuanto(preco.data)}`
           : `ANP, coleta em ${formatarData(preco.data)}`
-      }</p>`
+      }</p>${
+        preco.informado
+          ? `
+      <p class="contestar"><button type="button" class="contestar__botao" data-cnpj="${escapar(posto.cnpj)}" data-combustivel="${destaque}">Preço errado?</button><span class="contestar__status" role="status"></span></p>`
+          : ""
+      }`
           : `<p class="ficha__sem-preco">Sem preço de ${NOMES_COMBUSTIVEL[destaque].toLowerCase()} nas últimas semanas.</p>`
       }
       <a class="botao botao--primario ficha__rota" href="${escapar(linkRota(posto))}" target="_blank" rel="noopener">Como chegar</a>

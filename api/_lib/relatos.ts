@@ -32,6 +32,8 @@ export interface Relato {
   em: string;
   /** sha256(IP + sal); nunca o IP em si. */
   autor: string;
+  /** "errado" marca uma contestação ("Preço errado?"), sem valor. Ausente: um preço. */
+  tipo?: "errado";
 }
 
 export interface Referencia {
@@ -74,7 +76,7 @@ export function montarReferencia(postos: PostoReferencia[]): Referencia {
 }
 
 export type Validacao =
-  | { ok: true; cnpj: string; combustivel: Combustivel; valor: number }
+  | { ok: true; cnpj: string; combustivel: Combustivel; valor: number; errado?: true }
   | { ok: false; erro: string; silencioso?: boolean };
 
 /** Confere o corpo enviado pelo formulário. `silencioso` marca robôs (honeypot preenchido). */
@@ -92,6 +94,10 @@ export function validarEnvio(corpo: unknown, ref: Referencia): Validacao {
   const combustivel = dados.combustivel;
   if (typeof combustivel !== "string" || !COMBUSTIVEIS.includes(combustivel as Combustivel)) {
     return { ok: false, erro: "Combustível inválido." };
+  }
+
+  if (dados.errado === true) {
+    return { ok: true, cnpj, combustivel: combustivel as Combustivel, valor: 0, errado: true };
   }
 
   const bruto =
@@ -124,8 +130,9 @@ export function enviosNasUltimas24h(relatos: Relato[], autor: string, agora: Dat
 }
 
 /**
- * Acrescenta o relato. Um novo envio da mesma pessoa para o mesmo posto e combustível
- * nas últimas 24 horas substitui o anterior (corrige um erro de digitação sem contar duas vezes).
+ * Acrescenta o relato. Um novo envio da mesma pessoa, do mesmo tipo, para o mesmo posto e
+ * combustível nas últimas 24 horas substitui o anterior (corrige um erro de digitação sem
+ * contar duas vezes).
  */
 export function acrescentar(relatos: Relato[], novo: Relato, agora: Date): Relato[] {
   const limite = agora.getTime() - DIA;
@@ -135,6 +142,7 @@ export function acrescentar(relatos: Relato[], novo: Relato, agora: Date): Relat
         r.autor === novo.autor &&
         r.cnpj === novo.cnpj &&
         r.combustivel === novo.combustivel &&
+        r.tipo === novo.tipo &&
         Date.parse(r.em) >= limite
       ),
   );
@@ -152,12 +160,24 @@ export interface PrecoInformado {
 
 export type Publico = Record<string, Partial<Record<Combustivel, PrecoInformado>>>;
 
+interface Situacao {
+  cnpj: string;
+  combustivel: Combustivel;
+  /** Mediana dos envios da janela, ou null sem envio de preço vigente. */
+  valor: number | null;
+  /** Data do envio de preço mais recente (ISO). */
+  data: string | null;
+  /** Pessoas que enviaram preço na janela. */
+  envios: number;
+  /** Pessoas que marcaram "Preço errado?" depois do envio mais recente. */
+  contestacoes: number;
+}
+
 /**
- * O que o site mostra: para cada posto e combustível, a mediana dos envios feitos
- * nas 24 horas que antecedem o mais recente, se este tiver menos de 7 dias.
- * A mediana evita que um envio isolado e errado prevaleça sobre os outros.
+ * Para cada posto e combustível: a mediana dos envios feitos nas 24 horas que antecedem o
+ * mais recente (se este tiver menos de 7 dias) e quantas pessoas contestaram depois dele.
  */
-export function publicar(relatos: Relato[], agora: Date): Publico {
+function situacoes(relatos: Relato[], agora: Date): Situacao[] {
   const validade = agora.getTime() - VALIDADE_DIAS * DIA;
   const grupos = new Map<string, Relato[]>();
   for (const r of relatos) {
@@ -167,20 +187,80 @@ export function publicar(relatos: Relato[], agora: Date): Publico {
     if (lista) lista.push(r);
     else grupos.set(chave, [r]);
   }
-  const publico: Publico = {};
+  const resultado: Situacao[] = [];
   for (const lista of grupos.values()) {
-    const ultimo = lista.reduce((a, b) => (Date.parse(b.em) > Date.parse(a.em) ? b : a));
+    const { cnpj, combustivel } = lista[0];
+    const precos = lista.filter((r) => r.tipo !== "errado");
+    if (!precos.length) {
+      resultado.push({ cnpj, combustivel, valor: null, data: null, envios: 0, contestacoes: 0 });
+      continue;
+    }
+    const ultimo = precos.reduce((a, b) => (Date.parse(b.em) > Date.parse(a.em) ? b : a));
     const janela = Date.parse(ultimo.em) - DIA;
-    const recentes = lista.filter((r) => Date.parse(r.em) >= janela);
-    const valor = Math.round(mediana(recentes.map((r) => r.valor)) * 100) / 100;
-    publico[ultimo.cnpj] ??= {};
-    publico[ultimo.cnpj][ultimo.combustivel] = {
-      valor,
+    const recentes = precos.filter((r) => Date.parse(r.em) >= janela);
+    const contestadores = new Set(
+      lista
+        .filter((r) => r.tipo === "errado" && Date.parse(r.em) > Date.parse(ultimo.em))
+        .map((r) => r.autor),
+    );
+    resultado.push({
+      cnpj,
+      combustivel,
+      valor: Math.round(mediana(recentes.map((r) => r.valor)) * 100) / 100,
       data: ultimo.em,
-      quantos: recentes.length,
-    };
+      envios: new Set(recentes.map((r) => r.autor)).size,
+      contestacoes: contestadores.size,
+    });
+  }
+  return resultado;
+}
+
+/** Um preço sai do site quando tem tantas contestações quanto pessoas que o enviaram. */
+function contestado(s: Situacao): boolean {
+  return s.contestacoes > 0 && s.contestacoes >= s.envios;
+}
+
+/**
+ * O que o site mostra. A mediana evita que um envio isolado e errado prevaleça sobre os
+ * outros, e um preço contestado some até alguém enviar o preço de novo.
+ */
+export function publicar(relatos: Relato[], agora: Date): Publico {
+  const publico: Publico = {};
+  for (const s of situacoes(relatos, agora)) {
+    if (s.valor === null || s.data === null || contestado(s)) continue;
+    publico[s.cnpj] ??= {};
+    publico[s.cnpj][s.combustivel] = { valor: s.valor, data: s.data, quantos: s.envios };
   }
   return publico;
+}
+
+export interface LinhaModeracao {
+  cnpj: string;
+  combustivel: Combustivel;
+  valor: number | null;
+  data: string | null;
+  envios: number;
+  contestacoes: number;
+  /** Se o site está mostrando o preço agora. */
+  visivel: boolean;
+}
+
+/** Visão para quem modera: tudo o que está vigente, sem identificar ninguém. */
+export function resumoModeracao(relatos: Relato[], agora: Date): LinhaModeracao[] {
+  return situacoes(relatos, agora)
+    .map((s) => ({ ...s, visivel: s.valor !== null && !contestado(s) }))
+    .sort((a, b) => (b.data ?? "").localeCompare(a.data ?? ""));
+}
+
+/** Tira os registros (preços e contestações) de um posto, de um combustível ou de todos. */
+export function remover(
+  relatos: Relato[],
+  cnpj: string,
+  combustivel?: Combustivel,
+): { restantes: Relato[]; removidos: Relato[] } {
+  const alvo = (r: Relato) =>
+    r.cnpj === cnpj && (combustivel === undefined || r.combustivel === combustivel);
+  return { restantes: relatos.filter((r) => !alvo(r)), removidos: relatos.filter(alvo) };
 }
 
 /** Lê o arquivo guardado, descartando o que não tiver o formato esperado. */
@@ -195,7 +275,8 @@ export function lerArquivo(texto: string): Relato[] {
         COMBUSTIVEIS.includes(r.combustivel) &&
         typeof r.valor === "number" &&
         typeof r.em === "string" &&
-        typeof r.autor === "string",
+        typeof r.autor === "string" &&
+        (r.tipo === undefined || r.tipo === "errado"),
     );
   } catch {
     return [];

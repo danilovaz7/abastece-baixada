@@ -405,8 +405,42 @@ function iniciar(anp: Dados, informados: Informados): void {
   });
 }
 
-/** Envio do formulário "Informar preço" que fica no balão de cada posto. */
+/** Envio do formulário "Informar preço" e do "Preço errado?", no balão de cada posto. */
 function ouvirEnvios(aoSalvar: (cnpj: string, doPosto: Informados[string]) => void): void {
+  document.getElementById("mapa")!.addEventListener("click", async (evento) => {
+    const botao = (evento.target as HTMLElement).closest<HTMLButtonElement>(".contestar__botao");
+    if (!botao) return;
+    const statusEl = botao.parentElement!.querySelector<HTMLElement>(".contestar__status")!;
+    const { cnpj, combustivel } = botao.dataset;
+    botao.disabled = true;
+    statusEl.textContent = "Enviando…";
+    try {
+      const resposta = await fetch("/api/precos", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ cnpj, combustivel, errado: true }),
+      });
+      const corpo = (await resposta.json().catch(() => ({}))) as {
+        erro?: string;
+        posto?: Informados[string];
+      };
+      if (!resposta.ok) {
+        statusEl.textContent = corpo.erro ?? "Não foi possível enviar agora.";
+        botao.disabled = false;
+        return;
+      }
+      botao.hidden = true;
+      statusEl.textContent = "Obrigado! Se souber o preço certo, informe abaixo.";
+      if (corpo.posto && cnpj) {
+        const doPosto = corpo.posto;
+        setTimeout(() => aoSalvar(cnpj, doPosto), 1500);
+      }
+    } catch {
+      statusEl.textContent = "Sem conexão. Tente de novo.";
+      botao.disabled = false;
+    }
+  });
+
   document.getElementById("mapa")!.addEventListener("submit", async (evento) => {
     const form = evento.target as HTMLFormElement;
     if (!form.classList.contains("informar__form")) return;
