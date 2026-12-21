@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacidade · Abastece Baixada</title>
+    <meta name="description" content="Como o Abastece Baixada trata os dados dos preços informados por usuários." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://abastece-baixada.vercel.app/privacidade.html" />
+    <style>
+      body {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+        background: #f3f0e8;
+        color: #17191c;
+        font: 400 1rem/1.6 system-ui, sans-serif;
+      }
+      h1 {
+        font: 700 2rem/1.1 "Arial Narrow", sans-serif;
+        text-transform: uppercase;
+      }
+      h2 {
+        margin-top: 2rem;
+        font-size: 1.125rem;
+      }
+      a {
+        color: inherit;
+      }
+      a:focus-visible {
+        outline: 3px solid #ffc83d;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a href="/">← Voltar ao mapa</a></p>
+    <h1>Privacidade</h1>
+    <p>
+      O Abastece Baixada não tem cadastro, login nem anúncios, e não usa cookies de
+      rastreamento. Esta página explica o que acontece quando você informa um preço.
+    </p>
+
+    <h2>O que guardamos quando você informa um preço</h2>
+    <ul>
+      <li>o posto, o combustível, o valor e a data e hora do envio;</li>
+      <li>
+        uma assinatura (hash) do seu endereço IP, calculada com uma chave secreta. O IP em si
+        não é guardado e a assinatura não permite descobri-lo.
+      </li>
+    </ul>
+    <p>Não pedimos nome, e-mail, telefone nem localização.</p>
+
+    <h2>Para que usamos</h2>
+    <p>
+      O preço aparece no mapa e na lista por até 7 dias, marcado como informado por usuário. A
+      assinatura do IP serve só para limitar envios repetidos (até 5 por dia) e evitar abuso.
+      Isso se apoia no legítimo interesse de manter os preços confiáveis (LGPD, art. 7º, IX).
+    </p>
+
+    <h2>Por quanto tempo</h2>
+    <p>Cada envio, com a assinatura do IP, é apagado automaticamente após 30 dias.</p>
+
+    <h2>Com quem compartilhamos</h2>
+    <p>
+      Com ninguém. Os dados ficam armazenados na Vercel, que hospeda o site. O que fica público é
+      apenas o preço, sem nada que identifique quem o enviou.
+    </p>
+
+    <h2>Seus direitos</h2>
+    <p>
+      Como não guardamos dados que identifiquem você, não conseguimos localizar um envio
+      específico. Dúvidas ou pedidos podem ser abertos em
+      <a href="https://github.com/danilovaz7/abastece-baixada/issues" rel="noopener">github.com/danilovaz7/abastece-baixada/issues</a>.
+    </p>
+
+    <h2>Outras fontes</h2>
+    <p>
+      Os demais preços vêm da pesquisa semanal da ANP. O mapa usa dados do OpenStreetMap; ao
+      carregar o mapa, seu navegador baixa as imagens dos servidores do OpenStreetMap.
+    </p>
+    <p><small>Atualizado em 21/12/2026.</small></p>
+  </body>
+</html>

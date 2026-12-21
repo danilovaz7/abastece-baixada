@@ -22,6 +22,23 @@ públicos da ANP.
 - **Limitação:** a ANP pesquisa uma amostra de postos, não todos. Em dezembro de 2026 eram cerca de
   44 postos nas quatro cidades.
 
+## Preços informados por usuários
+
+Para cobrir os postos fora da amostra da ANP, qualquer pessoa pode informar o preço que viu, sem
+cadastro, no balão do posto no mapa.
+
+- **Exibição:** o preço informado aparece com o selo amarelo "usuário" e vale por 7 dias. Quando é
+  mais recente que a coleta da ANP, ele a substitui no ranking. O valor mostrado é a mediana dos
+  envios das 24 horas anteriores ao mais recente, para um envio errado isolado não prevalecer.
+- **Proteções:** campo isca contra robôs, preço dentro de ±35% da mediana da ANP para o
+  combustível, só postos do cadastro, até 5 envios por pessoa por dia e corpo de no máximo 2 KB.
+- **Privacidade:** o IP não é guardado, só um hash dele com uma chave secreta (`SALT_IP`). Tudo é
+  apagado após 30 dias. Veja `public/privacidade.html`.
+- **Armazenamento:** um arquivo JSON privado no Vercel Blob (`abastece-baixada-relatos`, plano
+  gratuito), gravado com controle de concorrência por ETag. A API fica em `api/precos.ts`
+  (`GET` público com cache de 2 minutos e `POST`); as regras ficam em `api/_lib/relatos.ts`.
+- **Variáveis na Vercel:** `BLOB_READ_WRITE_TOKEN` (criada ao ligar o Blob ao projeto) e `SALT_IP`.
+
 ## Localização
 
 A ANP não informa coordenadas. O endereço de cada posto é geocodificado pelo
@@ -51,7 +68,7 @@ Linhas com CNPJ, preço, data ou endereço inválidos são descartadas e contada
 ## Decisões
 
 - Fonte semanal por posto da ANP em vez da série mensal de dados abertos, que chega com meses de atraso.
-- Site estático: os dados são um JSON gerado pelo pipeline, sem banco nem servidor.
+- Site estático com os dados da ANP num JSON gerado pelo pipeline. A única parte com servidor é a função dos preços informados por usuários.
 - Geocodificação com cache versionado no repositório, para não repetir consultas ao Nominatim.
 - Cores das etiquetas por terço de preço entre os postos visíveis, não por valor fixo, porque cada combustível tem uma faixa diferente.
 
@@ -68,7 +85,9 @@ npm test          # testes da lógica de preços
 npm run build     # gera dist/
 ```
 
-O site lê `public/data/postos.json`, gerado pelo pipeline abaixo.
+O site lê `public/data/postos.json`, gerado pelo pipeline abaixo. No `npm run dev` não há a API de
+preços informados; o site funciona só com os dados da ANP. Para testar a API localmente, use
+`vercel dev` com as variáveis do projeto.
 
 ### Pipeline de dados
 

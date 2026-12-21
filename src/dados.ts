@@ -11,6 +11,8 @@ export interface Preco {
   valor: number;
   unidade: string;
   data: string;
+  /** Presente quando o preço veio de usuários, não da pesquisa da ANP. */
+  informado?: { quantos: number };
 }
 
 export interface Posto {
@@ -180,4 +182,69 @@ export function semPreco(postos: Posto[], combustivel: Combustivel, cidade: stri
   return postos
     .filter((p) => !p.precos[combustivel] && (!cidade || p.endereco.municipio === cidade))
     .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+}
+
+/** Preços informados por usuários, como a API os publica. */
+export type Informados = Record<
+  string,
+  Partial<Record<Combustivel, { valor: number; data: string; quantos: number }>>
+>;
+
+export const UNIDADE: Record<Combustivel, string> = {
+  gasolina_comum: "R$ / litro",
+  gasolina_aditivada: "R$ / litro",
+  etanol: "R$ / litro",
+  diesel_s10: "R$ / litro",
+  gnv: "R$ / m³",
+};
+
+/**
+ * Junta os preços informados aos da ANP. Vale o mais recente: o informado substitui
+ * o da ANP quando foi enviado no mesmo dia da coleta ou depois.
+ */
+export function mesclarInformados(postos: Posto[], informados: Informados): Posto[] {
+  return postos.map((posto) => {
+    const doPosto = informados[posto.cnpj];
+    if (!doPosto) return posto;
+    const precos = { ...posto.precos };
+    for (const c of Object.keys(doPosto) as Combustivel[]) {
+      const inf = doPosto[c];
+      if (!inf || !(c in NOMES_COMBUSTIVEL)) continue;
+      const anp = posto.precos[c];
+      if (anp && !anp.informado && anp.data.slice(0, 10) > inf.data.slice(0, 10)) continue;
+      precos[c] = {
+        valor: inf.valor,
+        unidade: UNIDADE[c],
+        data: inf.data,
+        informado: { quantos: inf.quantos },
+      };
+    }
+    return { ...posto, precos };
+  });
+}
+
+export async function carregarInformados(url = "/api/precos"): Promise<Informados> {
+  try {
+    const resposta = await fetch(url);
+    if (!resposta.ok || !resposta.headers.get("content-type")?.includes("json")) return {};
+    return (await resposta.json()) as Informados;
+  } catch {
+    return {};
+  }
+}
+
+/** "hoje", "ontem", "há 3 dias". */
+export function haQuanto(iso: string, agora = new Date()): string {
+  const dia = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const dias = Math.round((dia(agora) - dia(new Date(iso))) / 86_400_000);
+  if (dias <= 0) return "hoje";
+  if (dias === 1) return "ontem";
+  return `há ${dias} dias`;
+}
+
+/** Texto da origem do preço, para a lista e o mapa. */
+export function origemDoPreco(preco: Preco, agora = new Date()): string {
+  if (!preco.informado) return `Coleta ANP em ${formatarData(preco.data)}`;
+  const q = preco.informado.quantos;
+  return `Informado por ${q === 1 ? "usuário" : `${q} usuários`} ${haQuanto(preco.data, agora)}`;
 }

@@ -8,15 +8,19 @@ import {
   CIDADES,
   type Combustivel,
   type Dados,
+  type Informados,
   NOMES_COMBUSTIVEL,
   type Posto,
   nomeBandeira,
   TANQUE_LITROS,
   carregarDados,
+  carregarInformados,
+  mesclarInformados,
+  origemDoPreco,
   escapar,
+  formatarData,
   combustiveisDisponiveis,
   faixasDePreco,
-  formatarData,
   formatarPreco,
   ranking,
   resumir,
@@ -84,7 +88,7 @@ function botoesDeOpcao<T extends string>(
   );
 }
 
-function renderizar(dados: Dados, estado: Estado): void {
+function renderizar(dados: Dados, estado: Estado): Map<string, L.Marker> {
   gravarEstado(estado);
   const ordenados = ranking(dados.postos, estado.combustivel, estado.cidade);
   const faixas = faixasDePreco(ordenados, estado.combustivel);
@@ -105,8 +109,8 @@ function renderizar(dados: Dados, estado: Estado): void {
 
   const resumo = resumir(ordenados, estado.combustivel);
   const quantos = `${ordenados.length} ${
-    ordenados.length === 1 ? "posto pesquisado" : "postos pesquisados"
-  } pela ANP, do mais barato ao mais caro.`;
+    ordenados.length === 1 ? "posto com preço" : "postos com preço"
+  }, do mais barato ao mais caro.`;
   resumoEl.innerHTML = resumo
     ? `${quantos} A diferença entre o primeiro e o último é de <strong>${formatarPreco(
         resumo.diferenca,
@@ -120,9 +124,9 @@ function renderizar(dados: Dados, estado: Estado): void {
   if (ordenados.length === 0) {
     const vazio = document.createElement("li");
     vazio.className = "ranking__vazio";
-    vazio.textContent = "Nenhum posto pesquisado pela ANP vende este combustível aqui.";
+    vazio.textContent = "Nenhum posto tem preço deste combustível aqui ainda.";
     listaEl.replaceChildren(vazio);
-    return;
+    return marcadores;
   }
 
   listaEl.replaceChildren(
@@ -136,13 +140,14 @@ function renderizar(dados: Dados, estado: Estado): void {
         <span class="item__endereco">${escapar(
           titulo(`${posto.endereco.logradouro}, ${posto.endereco.numero}`),
         )} · ${escapar(posto.endereco.municipio)}</span>
-        <span class="item__data">Coleta em ${formatarData(preco.data)}</span>
+        <span class="item__data">${preco.informado ? '<span class="selo">usuário</span> ' : ""}${origemDoPreco(preco)}</span>
         ${marcador ? "" : '<span class="item__aviso">Sem localização no mapa</span>'}`,
       );
       item.className = `item item--${faixas.get(posto.cnpj)}`;
       return item;
     }),
   );
+  return marcadores;
 }
 
 function linhaDoPosto(marcador: L.Marker | undefined, conteudo: string): HTMLLIElement {
@@ -171,7 +176,7 @@ function renderizarSemPreco(
   semPrecoEl.hidden = postos.length === 0;
   semPrecoResumo.textContent = `${postos.length} ${
     postos.length === 1 ? "posto" : "postos"
-  } sem preço de ${NOMES_COMBUSTIVEL[combustivel].toLowerCase()} na pesquisa da ANP`;
+  } sem preço de ${NOMES_COMBUSTIVEL[combustivel].toLowerCase()}. Abra um no mapa para informar`;
   semPrecoLista.replaceChildren(
     ...postos.map((posto) => {
       const marcador = marcadores.get(posto.cnpj);
@@ -190,7 +195,8 @@ function renderizarSemPreco(
   );
 }
 
-function iniciar(dados: Dados): void {
+function iniciar(anp: Dados, informados: Informados): void {
+  const dados: Dados = { ...anp, postos: mesclarInformados(anp.postos, informados) };
   const disponiveis = combustiveisDisponiveis(dados.postos);
   const estado = lerEstado(disponiveis);
 
@@ -215,17 +221,76 @@ function iniciar(dados: Dados): void {
     },
   );
 
-  const semana = dados.semanas[0];
-  const comPreco = dados.postos.filter((p) => Object.keys(p.precos).length > 0).length;
-  const contagem = `${dados.postos.length} postos, ${comPreco} com preço`;
-  status.textContent = semana?.fim
-    ? `Pesquisa ANP até ${formatarData(semana.fim)} · ${contagem}`
-    : contagem;
+  const atualizarStatus = () => {
+    const semana = dados.semanas[0];
+    const comPreco = dados.postos.filter((p) => Object.keys(p.precos).length > 0).length;
+    const contagem = `${dados.postos.length} postos, ${comPreco} com preço`;
+    status.textContent = semana?.fim
+      ? `Pesquisa ANP até ${formatarData(semana.fim)} · ${contagem}`
+      : contagem;
+  };
+  atualizarStatus();
   renderizar(dados, estado);
+
+  ouvirEnvios((cnpj, doPosto) => {
+    informados[cnpj] = doPosto;
+    dados.postos = mesclarInformados(anp.postos, informados);
+    atualizarStatus();
+    renderizar(dados, estado).get(cnpj)?.openPopup();
+  });
 }
 
-carregarDados()
-  .then(iniciar)
+/** Envio do formulário "Informar preço" que fica no balão de cada posto. */
+function ouvirEnvios(aoSalvar: (cnpj: string, doPosto: Informados[string]) => void): void {
+  document.getElementById("mapa")!.addEventListener("submit", async (evento) => {
+    const form = evento.target as HTMLFormElement;
+    if (!form.classList.contains("informar__form")) return;
+    evento.preventDefault();
+    const statusEl = form.querySelector<HTMLElement>(".informar__status")!;
+    const botao = form.querySelector<HTMLButtonElement>("button")!;
+    const campos = new FormData(form);
+    const valor = String(campos.get("valor") ?? "").trim();
+    if (!/^\d{1,2}([.,]\d{1,3})?$/.test(valor)) {
+      statusEl.textContent = "Digite o preço, por exemplo 5,89.";
+      return;
+    }
+    botao.disabled = true;
+    statusEl.textContent = "Enviando…";
+    try {
+      const resposta = await fetch("/api/precos", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          cnpj: form.dataset.cnpj,
+          combustivel: campos.get("combustivel"),
+          valor,
+          site: campos.get("site"),
+        }),
+      });
+      const corpo = (await resposta.json().catch(() => ({}))) as {
+        erro?: string;
+        posto?: Informados[string];
+      };
+      if (!resposta.ok) {
+        statusEl.textContent = corpo.erro ?? "Não foi possível enviar agora.";
+        botao.disabled = false;
+        return;
+      }
+      statusEl.textContent = "Obrigado! Preço enviado.";
+      if (corpo.posto && form.dataset.cnpj) {
+        const cnpj = form.dataset.cnpj;
+        const doPosto = corpo.posto;
+        setTimeout(() => aoSalvar(cnpj, doPosto), 900);
+      }
+    } catch {
+      statusEl.textContent = "Sem conexão. Tente de novo.";
+      botao.disabled = false;
+    }
+  });
+}
+
+Promise.all([carregarDados(), carregarInformados()])
+  .then(([anp, informados]) => iniciar(anp, informados))
   .catch((erro: unknown) => {
     status.textContent = "Não foi possível carregar os preços. Tente recarregar a página.";
     status.classList.add("atualizacao--erro");

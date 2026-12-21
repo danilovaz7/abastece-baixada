@@ -320,6 +320,12 @@ button.item__botao:focus-visible {
     height: 42vh;
   }
 
+  /* No celular o mapa é baixo: o balão rola por dentro. */
+  .mapa .leaflet-popup-content {
+    max-height: calc(42vh - 64px);
+    overflow-y: auto;
+  }
+
   .lista {
     overflow: visible;
     border-right: 0;
@@ -486,4 +492,107 @@ button.item__botao:focus-visible {
 
 .item--sem-preco .item__botao::before {
   content: none;
+}
+
+/* Preços informados por usuários */
+.selo {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: var(--amarelo);
+  color: var(--tinta);
+  font: 600 0.6875rem/1.4 var(--texto);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
+}
+
+/* Canto amarelo: o preço veio de usuários, não da ANP. */
+.etiqueta--informado {
+  background-image: linear-gradient(225deg, var(--amarelo) 9px, transparent 9px);
+}
+
+.informar {
+  margin-top: 10px;
+  border-top: 1px solid #ddd8cc;
+  padding-top: 6px;
+}
+
+.informar summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.informar summary:focus-visible,
+.informar__form :focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.informar__form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  margin-top: 6px;
+}
+
+.informar__form label {
+  grid-column: 1 / -1;
+  font-size: 0.75rem;
+  color: var(--cinza);
+}
+
+.informar__form select {
+  grid-column: 1 / -1;
+}
+
+.informar__form select,
+.informar__form input {
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--cinza);
+  border-radius: var(--raio);
+  background: #fff;
+  font: inherit;
+}
+
+.informar__form button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--tinta);
+  color: var(--papel);
+  font: 600 0.9375rem/1 var(--titulo);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.informar__form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.informar__status,
+.informar__nota {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.informar__status:empty {
+  display: none;
+}
+
+.informar__nota {
+  color: var(--cinza);
+}
+
+.isca {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
