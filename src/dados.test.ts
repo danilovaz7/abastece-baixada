@@ -1,0 +1,63 @@
+import { describe, expect, it } from "vitest";
+import { type Posto, faixasDePreco, formatarData, formatarPreco, titulo } from "./dados";
+
+function posto(cnpj: string, gasolina?: number): Posto {
+  return {
+    cnpj,
+    nome: "POSTO",
+    razaoSocial: "POSTO LTDA",
+    bandeira: "BRANCA",
+    endereco: {
+      logradouro: "RUA A",
+      numero: "1",
+      complemento: "",
+      bairro: "CENTRO",
+      cep: "",
+      municipio: "Santos",
+      uf: "SP",
+    },
+    precos:
+      gasolina === undefined
+        ? {}
+        : { gasolina_comum: { valor: gasolina, unidade: "R$ / litro", data: "2026-12-14" } },
+    local: null,
+  };
+}
+
+describe("faixasDePreco", () => {
+  it("divide em terços do mais barato ao mais caro", () => {
+    const postos = [6.1, 6.2, 6.3, 6.4, 6.5, 6.6].map((v, i) => posto(String(i), v));
+    const faixas = faixasDePreco(postos, "gasolina_comum");
+    expect([...faixas.values()]).toEqual(["barato", "barato", "medio", "medio", "caro", "caro"]);
+  });
+
+  it("mantém empates na mesma faixa e ignora quem não vende", () => {
+    const postos = [posto("a", 6.49), posto("b", 6.49), posto("c", 6.99), posto("d")];
+    const faixas = faixasDePreco(postos, "gasolina_comum");
+    expect(faixas.get("a")).toBe("barato");
+    expect(faixas.get("b")).toBe("barato");
+    expect(faixas.get("c")).toBe("caro");
+    expect(faixas.has("d")).toBe(false);
+  });
+
+  it("com um único posto, ele é o mais barato", () => {
+    expect(faixasDePreco([posto("a", 6)], "gasolina_comum").get("a")).toBe("barato");
+  });
+
+  it("devolve vazio quando ninguém vende o combustível", () => {
+    expect(faixasDePreco([posto("a", 6)], "gnv").size).toBe(0);
+  });
+});
+
+describe("formatação", () => {
+  it("formata preço em reais e data em dd/mm/aaaa", () => {
+    expect(formatarPreco(6.49).replace(/\s/g, " ")).toBe("R$ 6,49");
+    expect(formatarData("2026-12-14")).toBe("14/12/2026");
+  });
+
+  it("converte maiúsculas em título com preposições minúsculas", () => {
+    expect(titulo("AVENIDA DOUTOR BERNARDINO DE CAMPOS")).toBe(
+      "Avenida Doutor Bernardino de Campos",
+    );
+  });
+});

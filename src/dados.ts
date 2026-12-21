@@ -1,0 +1,112 @@
+export type Combustivel =
+  | "gasolina_comum"
+  | "gasolina_aditivada"
+  | "etanol"
+  | "diesel_s10"
+  | "gnv";
+
+export type Precisao = "endereco" | "rua" | "bairro" | "manual";
+
+export interface Preco {
+  valor: number;
+  unidade: string;
+  data: string;
+}
+
+export interface Posto {
+  cnpj: string;
+  nome: string;
+  razaoSocial: string;
+  bandeira: string;
+  endereco: {
+    logradouro: string;
+    numero: string;
+    complemento: string;
+    bairro: string;
+    cep: string;
+    municipio: string;
+    uf: string;
+  };
+  precos: Partial<Record<Combustivel, Preco>>;
+  local: { lat: number; lon: number; precisao: Precisao } | null;
+}
+
+export interface Dados {
+  geradoEm: string;
+  semanas: { inicio: string | null; fim: string | null; url: string }[];
+  postos: Posto[];
+}
+
+export const NOMES_COMBUSTIVEL: Record<Combustivel, string> = {
+  gasolina_comum: "Gasolina comum",
+  gasolina_aditivada: "Gasolina aditivada",
+  etanol: "Etanol",
+  diesel_s10: "Diesel S10",
+  gnv: "GNV",
+};
+
+export type Faixa = "barato" | "medio" | "caro";
+
+const moeda = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  minimumFractionDigits: 2,
+});
+
+export function formatarPreco(valor: number): string {
+  return moeda.format(valor);
+}
+
+export function formatarData(iso: string): string {
+  const [ano, mes, dia] = iso.slice(0, 10).split("-");
+  return `${dia}/${mes}/${ano}`;
+}
+
+export function formatarEndereco(posto: Posto): string {
+  const e = posto.endereco;
+  const rua = [e.logradouro, e.numero].filter(Boolean).join(", ");
+  return [rua, e.bairro, e.municipio].filter(Boolean).map(titulo).join(" · ");
+}
+
+/** "AVENIDA ANA COSTA" -> "Avenida Ana Costa", mantendo preposições em minúsculas. */
+export function titulo(texto: string): string {
+  const minusculas = new Set(["de", "da", "do", "das", "dos", "e"]);
+  return texto
+    .toLocaleLowerCase("pt-BR")
+    .split(/\s+/)
+    .map((p, i) =>
+      i > 0 && minusculas.has(p) ? p : p.charAt(0).toLocaleUpperCase("pt-BR") + p.slice(1),
+    )
+    .join(" ");
+}
+
+/**
+ * Classifica cada preço pela posição entre os postos que vendem o combustível:
+ * o terço mais barato, o do meio e o mais caro. Empates ficam na mesma faixa.
+ */
+export function faixasDePreco(postos: Posto[], combustivel: Combustivel): Map<string, Faixa> {
+  const valores = postos
+    .map((p) => p.precos[combustivel]?.valor)
+    .filter((v): v is number => v !== undefined)
+    .sort((a, b) => a - b);
+  const faixas = new Map<string, Faixa>();
+  if (valores.length === 0) return faixas;
+
+  const limiteBarato = valores[Math.floor((valores.length - 1) / 3)];
+  const limiteCaro = valores[Math.ceil(((valores.length - 1) * 2) / 3)];
+  for (const posto of postos) {
+    const valor = posto.precos[combustivel]?.valor;
+    if (valor === undefined) continue;
+    faixas.set(
+      posto.cnpj,
+      valor <= limiteBarato ? "barato" : valor >= limiteCaro ? "caro" : "medio",
+    );
+  }
+  return faixas;
+}
+
+export async function carregarDados(url = "/data/postos.json"): Promise<Dados> {
+  const resposta = await fetch(url);
+  if (!resposta.ok) throw new Error(`Falha ao carregar os preços (HTTP ${resposta.status})`);
+  return (await resposta.json()) as Dados;
+}

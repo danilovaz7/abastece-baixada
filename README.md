@@ -3,7 +3,7 @@
 Mapa dos postos de combustível mais baratos de Santos, São Vicente, Guarujá e Cubatão, com dados
 públicos da ANP.
 
-> Em construção. Fases 1 (dados) e 2 (localização) concluídas; o mapa vem nas próximas fases.
+> Em construção. Fases 1 (dados), 2 (localização) e 3 (mapa) concluídas.
 
 ## Dados
 
@@ -38,6 +38,21 @@ Linhas com CNPJ, preço, data ou endereço inválidos são descartadas e contada
 `descartes` de `public/data/postos.json`.
 
 ## Como rodar
+
+### Site
+
+Requer Node 20+.
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm test          # testes da lógica de preços
+npm run build     # gera dist/
+```
+
+O site lê `public/data/postos.json`, gerado pelo pipeline abaixo.
+
+### Pipeline de dados
 
 Requer Python 3.12+.
 
