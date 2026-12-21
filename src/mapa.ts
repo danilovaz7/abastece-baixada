@@ -7,6 +7,7 @@ import {
   NOMES_COMBUSTIVEL,
   escapar,
   faixasDePreco,
+  nomeBandeira,
   formatarData,
   formatarEndereco,
   formatarPreco,
@@ -47,12 +48,16 @@ function popup(posto: Posto, destaque: Combustivel): string {
   return `
     <article class="ficha">
       <h2>${escapar(titulo(posto.nome))}</h2>
-      <p class="ficha__bandeira">Bandeira ${escapar(titulo(posto.bandeira))}</p>
+      <p class="ficha__bandeira">${escapar(nomeBandeira(posto.bandeira))}</p>
       <p>${escapar(formatarEndereco(posto))}</p>
-      <table>
+      ${
+        linhas
+          ? `<table>
         <thead><tr><th scope="col">Combustível</th><th scope="col">Preço</th><th scope="col">Coleta</th></tr></thead>
         <tbody>${linhas}</tbody>
-      </table>
+      </table>`
+          : '<p class="ficha__sem-preco">A ANP não pesquisou preços deste posto nas últimas 4 semanas.</p>'
+      }
       ${aviso ? `<p class="ficha__aviso">${aviso}</p>` : ""}
     </article>`;
 }
@@ -67,16 +72,39 @@ export function criarMapa(elemento: HTMLElement): L.Map {
   return mapa;
 }
 
+const ICONE_SEM_PRECO = L.divIcon({
+  className: "",
+  html: '<span class="ponto"></span>',
+  iconSize: [14, 14],
+  iconAnchor: [7, 7],
+  popupAnchor: [0, -8],
+});
+
 export function desenharPostos(
   mapa: L.Map,
   camada: L.LayerGroup,
   postos: Posto[],
   combustivel: Combustivel,
   faixas: Map<string, Faixa> = faixasDePreco(postos, combustivel),
+  semPreco: Posto[] = [],
 ): Map<string, L.Marker> {
   camada.clearLayers();
   const marcadores = new Map<string, L.Marker>();
   const pontos: L.LatLngExpression[] = [];
+  for (const posto of semPreco) {
+    if (!posto.local) continue;
+    const ponto: L.LatLngExpression = [posto.local.lat, posto.local.lon];
+    pontos.push(ponto);
+    const marcador = L.marker(ponto, {
+      icon: ICONE_SEM_PRECO,
+      zIndexOffset: -1000,
+      title: `${titulo(posto.nome)}: sem preço de ${NOMES_COMBUSTIVEL[combustivel].toLowerCase()}`,
+      keyboard: true,
+    })
+      .bindPopup(popup(posto, combustivel), { maxWidth: 320 })
+      .addTo(camada);
+    marcadores.set(posto.cnpj, marcador);
+  }
   for (const posto of postos) {
     if (!posto.local || !posto.precos[combustivel]) continue;
     const ponto: L.LatLngExpression = [posto.local.lat, posto.local.lon];

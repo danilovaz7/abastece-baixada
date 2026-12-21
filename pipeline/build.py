@@ -18,6 +18,7 @@ from pathlib import Path
 import pandas as pd
 
 from pipeline.anp import PAGINA_LPC, Semana, ler_planilha, links_semanais, montar_postos, normalizar
+from pipeline.cadastro import URL_CADASTRO, ler_cadastro, unir
 from pipeline.geocode import Geocodificador, buscador_nominatim
 
 USER_AGENT = "abastece-baixada/0.1 (+https://github.com/danilovaz7/abastece-baixada)"
@@ -54,7 +55,12 @@ def gerar(semanas: int) -> dict:
         descartes.update(resultado.descartes)
         usadas.append(semana)
 
-    postos = montar_postos(pd.concat(registros, ignore_index=True))
+    com_preco = montar_postos(pd.concat(registros, ignore_index=True))
+    print("Baixando cadastro de postos", file=sys.stderr)
+    cadastro = ler_cadastro(baixar(URL_CADASTRO))
+    if len(cadastro) < 50:
+        raise RuntimeError(f"Cadastro com só {len(cadastro)} postos: arquivo incompleto?")
+    postos = unir(cadastro, com_preco)
     geo = Geocodificador(CACHE_GEO, GEO_MANUAL, buscador_nominatim(USER_AGENT))
     for posto in postos:
         posto["local"] = geo.localizar(posto)
@@ -64,6 +70,10 @@ def gerar(semanas: int) -> dict:
             "nome": "ANP - Levantamento de Preços de Combustíveis",
             "url": PAGINA_LPC,
             "credito": "Dados: Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)",
+        },
+        "cadastro": {
+            "nome": "ANP - Dados cadastrais dos revendedores varejistas",
+            "url": URL_CADASTRO,
         },
         "geocodificacao": {
             "nome": "Nominatim / OpenStreetMap",
@@ -94,7 +104,11 @@ def main() -> int:
     args.saida.write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     por_cidade = Counter(p["endereco"]["municipio"] for p in dados["postos"])
-    print(f"{len(dados['postos'])} postos gravados em {args.saida}", file=sys.stderr)
+    com_preco = sum(1 for p in dados["postos"] if p["precos"])
+    print(
+        f"{len(dados['postos'])} postos gravados em {args.saida} ({com_preco} com preço)",
+        file=sys.stderr,
+    )
     for cidade, total in sorted(por_cidade.items()):
         print(f"  {cidade}: {total}", file=sys.stderr)
     sem_local = [p for p in dados["postos"] if not p["local"]]

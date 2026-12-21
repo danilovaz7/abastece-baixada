@@ -161,3 +161,23 @@ export function resumir(ordenados: Posto[], combustivel: Combustivel): Resumo | 
     economiaTanque: porLitro ? Math.round(diferenca * TANQUE_LITROS * 100) / 100 : null,
   };
 }
+
+const MARCAS: Record<string, string> = {
+  VIBRA: "Petrobras (Vibra)",
+  RAIZEN: "Shell (Raízen)",
+  IPIRANGA: "Ipiranga",
+  ALE: "ALE",
+  BRANCA: "Bandeira branca",
+};
+
+/** Nome da bandeira como o público conhece; a ANP usa o nome da distribuidora. */
+export function nomeBandeira(bandeira: string): string {
+  return MARCAS[bandeira] ?? titulo(bandeira);
+}
+
+/** Postos da cidade escolhida (ou de todas) sem preço do combustível, em ordem alfabética. */
+export function semPreco(postos: Posto[], combustivel: Combustivel, cidade: string | null): Posto[] {
+  return postos
+    .filter((p) => !p.precos[combustivel] && (!cidade || p.endereco.municipio === cidade))
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+}

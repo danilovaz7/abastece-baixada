@@ -5,8 +5,10 @@ import {
   faixasDePreco,
   formatarData,
   formatarPreco,
+  nomeBandeira,
   ranking,
   resumir,
+  semPreco,
   titulo,
 } from "./dados";
 
@@ -114,5 +116,21 @@ describe("resumir", () => {
 
   it("precisa de pelo menos dois postos", () => {
     expect(resumir([p("a", 6)], "gasolina_comum")).toBeNull();
+  });
+});
+
+describe("postos sem preço e bandeiras", () => {
+  it("lista quem não vende ou não foi pesquisado, filtrando a cidade", () => {
+    const comPreco = posto("a", 6);
+    const semNada = { ...posto("b"), nome: "B POSTO" };
+    const outraCidade = { ...posto("c"), endereco: { ...posto("c").endereco, municipio: "Guarujá" } };
+    expect(semPreco([comPreco, semNada, outraCidade], "gasolina_comum", "Santos").map((p) => p.cnpj)).toEqual(["b"]);
+    expect(semPreco([comPreco, semNada, outraCidade], "gasolina_comum", null)).toHaveLength(2);
+  });
+
+  it("mostra a marca conhecida do público", () => {
+    expect(nomeBandeira("VIBRA")).toBe("Petrobras (Vibra)");
+    expect(nomeBandeira("RAIZEN")).toBe("Shell (Raízen)");
+    expect(nomeBandeira("NEXTA")).toBe("Nexta");
   });
 });

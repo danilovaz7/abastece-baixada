@@ -441,3 +441,49 @@ button.item__botao:focus-visible {
     transition: none !important;
   }
 }
+
+/* Postos sem preço */
+.ponto {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--cinza);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+.ficha__sem-preco {
+  color: var(--cinza);
+  font-size: 0.875rem;
+}
+
+.sem-preco {
+  margin-top: 16px;
+}
+
+.sem-preco summary {
+  padding: 8px 4px;
+  font: 600 1rem/1.3 var(--titulo);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.sem-preco summary:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.item--sem-preco .item__botao {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "nome"
+    "endereco"
+    "data"
+    "aviso";
+}
+
+.item--sem-preco .item__botao::before {
+  content: none;
+}
