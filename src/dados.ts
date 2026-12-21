@@ -338,3 +338,40 @@ export function linkRota(posto: Posto): string {
   }
   return `https://www.google.com/maps/dir/?${params}`;
 }
+
+export interface Ponto {
+  lat: number;
+  lon: number;
+}
+
+export function distanciaKm(a: Ponto, b: Ponto): number {
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad;
+  const dLon = (b.lon - a.lon) * rad;
+  const h =
+    Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+export function formatarDistancia(km: number): string {
+  if (km < 1) return `${Math.max(100, Math.round(km * 10) * 100)} m`;
+  return `${km.toFixed(1).replace(".", ",")} km`;
+}
+
+/** Raio do destaque "mais barato perto de você". */
+export const RAIO_PERTO_KM = 5;
+
+/** O mais barato a até `raio` km da origem, numa lista já ordenada por preço. */
+export function maisBaratoPerto(
+  ordenados: Posto[],
+  origem: Ponto,
+  raio = RAIO_PERTO_KM,
+): Posto | undefined {
+  return ordenados.find((p) => p.local && distanciaKm(origem, p.local) <= raio);
+}
+
+/** Mesma lista, do mais perto ao mais longe; postos sem local vão para o fim. */
+export function porDistancia(postos: Posto[], origem: Ponto): Posto[] {
+  const d = (p: Posto) => (p.local ? distanciaKm(origem, p.local) : Number.POSITIVE_INFINITY);
+  return [...postos].sort((a, b) => d(a) - d(b));
+}

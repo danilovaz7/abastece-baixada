@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   type Posto,
   combustiveisDisponiveis,
+  distanciaKm,
+  formatarDistancia,
+  maisBaratoPerto,
+  porDistancia,
   espalhar,
   linkCorrecao,
   linkRota,
@@ -247,5 +251,25 @@ describe("haQuanto com data sem hora", () => {
   it("conta o dia do calendário", () => {
     expect(haQuanto("2026-12-14", new Date(2026, 11, 21, 8))).toBe("há 7 dias");
     expect(haQuanto("2026-12-21", new Date(2026, 11, 21, 23))).toBe("hoje");
+  });
+});
+
+describe("proximidade", () => {
+  const comLocal = (cnpj: string, valor: number, lat: number): Posto => ({
+    ...posto(cnpj, valor),
+    local: { lat, lon: -46.33, precisao: "posto" },
+  });
+  const origem = { lat: -23.96, lon: -46.33 };
+  const lista = [comLocal("longe", 5.5, -23.6), comLocal("perto", 5.9, -23.961)];
+
+  it("calcula e formata a distância", () => {
+    expect(distanciaKm(origem, { lat: -23.97, lon: -46.33 })).toBeCloseTo(1.11, 2);
+    expect(formatarDistancia(0.04)).toBe("100 m");
+    expect(formatarDistancia(0.46)).toBe("500 m");
+    expect(formatarDistancia(2.345)).toBe("2,3 km");
+  });
+  it("acha o mais barato dentro do raio e ordena por distância", () => {
+    expect(maisBaratoPerto(lista, origem)?.cnpj).toBe("perto");
+    expect(porDistancia(lista, origem).map((p) => p.cnpj)).toEqual(["perto", "longe"]);
   });
 });
