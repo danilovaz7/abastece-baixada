@@ -12,6 +12,9 @@ públicos da ANP.
 - **Fonte:** [Levantamento de Preços de Combustíveis (LPC) da ANP](https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas),
   planilha semanal "Preços por posto revendedor".
 - **Crédito:** Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP).
+- **Lista de postos:** [cadastro de revendedores varejistas da ANP](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/dados-cadastrais-dos-revendedores-varejistas-de-combustiveis-automotivos)
+  (dados abertos). Todos os postos autorizados aparecem no mapa; os que a pesquisa semanal não
+  cobriu ficam em cinza, sem preço.
 - **Combustíveis:** gasolina comum, gasolina aditivada, etanol, diesel S10 e GNV (quando a ANP
   pesquisar GNV na região).
 - **Janela:** as últimas 4 semanas publicadas. Para cada posto e combustível fica a coleta mais
