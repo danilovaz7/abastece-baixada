@@ -5,6 +5,9 @@ import {
   faixasDePreco,
   formatarData,
   formatarPreco,
+  haQuanto,
+  mesclarInformados,
+  origemDoPreco,
   nomeBandeira,
   ranking,
   resumir,
@@ -132,5 +135,49 @@ describe("postos sem preço e bandeiras", () => {
     expect(nomeBandeira("VIBRA")).toBe("Petrobras (Vibra)");
     expect(nomeBandeira("RAIZEN")).toBe("Shell (Raízen)");
     expect(nomeBandeira("NEXTA")).toBe("Nexta");
+  });
+});
+
+describe("mesclarInformados", () => {
+  const base = posto("1", 6.5); // coleta ANP em 2026-12-14 (ver posto())
+  it("usa o preço informado quando é mais recente que a coleta da ANP", () => {
+    const [p] = mesclarInformados([base], {
+      "1": { gasolina_comum: { valor: 6.19, data: "2026-12-20T10:00:00Z", quantos: 2 } },
+    });
+    expect(p.precos.gasolina_comum).toEqual({
+      valor: 6.19,
+      unidade: "R$ / litro",
+      data: "2026-12-20T10:00:00Z",
+      informado: { quantos: 2 },
+    });
+  });
+  it("mantém a ANP quando o informado é mais antigo", () => {
+    const [p] = mesclarInformados([base], {
+      "1": { gasolina_comum: { valor: 6.19, data: "2026-12-01T10:00:00Z", quantos: 1 } },
+    });
+    expect(p.precos.gasolina_comum?.valor).toBe(6.5);
+  });
+  it("dá preço a posto que a ANP não pesquisou", () => {
+    const [p] = mesclarInformados([posto("2")], {
+      "2": { etanol: { valor: 4.39, data: "2026-12-20T10:00:00Z", quantos: 1 } },
+    });
+    expect(p.precos.etanol?.valor).toBe(4.39);
+  });
+});
+
+describe("origemDoPreco", () => {
+  const agora = new Date(2026, 11, 21, 15);
+  it("descreve a coleta da ANP e o envio de usuários", () => {
+    expect(origemDoPreco({ valor: 6, unidade: "", data: "2026-12-14" }, agora)).toBe(
+      "Coleta ANP em 14/12/2026",
+    );
+    expect(
+      origemDoPreco(
+        { valor: 6, unidade: "", data: new Date(2026, 11, 20, 9).toISOString(), informado: { quantos: 3 } },
+        agora,
+      ),
+    ).toBe("Informado por 3 usuários ontem");
+    expect(haQuanto(new Date(2026, 11, 18).toISOString(), agora)).toBe("há 3 dias");
+    expect(haQuanto(new Date(2026, 11, 21, 8).toISOString(), agora)).toBe("hoje");
   });
 });
