@@ -3,7 +3,9 @@
 Mapa dos postos de combustível mais baratos de Santos, São Vicente, Guarujá e Cubatão, com dados
 públicos da ANP.
 
-> Em construção. Fases 1 a 5 concluídas (dados, localização, mapa, filtros e design). Falta a publicação.
+**Site:** https://abastece-baixada.vercel.app
+
+![Mapa e lista dos postos mais baratos](docs/print.png)
 
 ## Dados
 
@@ -36,6 +38,19 @@ Postos sem localização ficam com `local: null` e aparecem no fim da execução
 
 Linhas com CNPJ, preço, data ou endereço inválidos são descartadas e contadas no campo
 `descartes` de `public/data/postos.json`.
+
+## Atualização e publicação
+
+- **Preços:** a GitHub Action `Atualizar preços` roda sábado e segunda às 9h (horário de Brasília) e pode ser disparada à mão em *Actions → Atualizar preços → Run workflow*. Ela roda os testes, gera o `postos.json`, aborta se vierem menos de 20 postos e faz commit no `main` só quando algo mudou.
+- **Site:** a Vercel (plano gratuito) publica cada push no `main`. Assim, um commit de preços novos já vai ao ar.
+- **CI:** cada PR roda ruff e pytest no pipeline e testes e build no site.
+
+## Decisões
+
+- Fonte semanal por posto da ANP em vez da série mensal de dados abertos, que chega com meses de atraso.
+- Site estático: os dados são um JSON gerado pelo pipeline, sem banco nem servidor.
+- Geocodificação com cache versionado no repositório, para não repetir consultas ao Nominatim.
+- Cores das etiquetas por terço de preço entre os postos visíveis, não por valor fixo, porque cada combustível tem uma faixa diferente.
 
 ## Como rodar
 

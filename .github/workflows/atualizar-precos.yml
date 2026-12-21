@@ -1,0 +1,50 @@
+name: Atualizar preços
+
+on:
+  schedule:
+    # A ANP costuma publicar a planilha da semana na sexta. Roda sábado e segunda às 9h de Brasília.
+    - cron: "0 12 * * 1,6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-precos
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Gerar postos.json
+        run: python -m pipeline.build
+      - name: Conferir o resultado
+        run: |
+          python - <<'PY'
+          import json
+          dados = json.load(open("public/data/postos.json", encoding="utf-8"))
+          total = len(dados["postos"])
+          print(f"{total} postos")
+          if total < 20:
+              raise SystemExit(f"Só {total} postos: abortando para não publicar dados incompletos")
+          PY
+      - name: Commit se mudou
+        run: |
+          git add public/data/postos.json data/geocache.json
+          if git diff --cached --quiet; then
+            echo "Sem mudanças"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza preços da ANP ($(date -u +%Y-%m-%d))"
+          git push
