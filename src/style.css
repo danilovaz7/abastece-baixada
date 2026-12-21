@@ -813,6 +813,41 @@ button.item__botao:focus-visible {
   background-image: linear-gradient(225deg, var(--amarelo) 9px, transparent 9px);
 }
 
+.contestar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 2px 0 6px;
+  font-size: 0.8125rem;
+}
+
+.contestar__botao {
+  min-height: 32px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.contestar__botao:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.contestar__botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.contestar__status:empty {
+  display: none;
+}
+
 .informar {
   margin-top: 10px;
   border-top: 1px solid #ddd8cc;

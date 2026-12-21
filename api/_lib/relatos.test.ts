@@ -8,6 +8,8 @@ import {
   montarReferencia,
   podar,
   publicar,
+  remover,
+  resumoModeracao,
   validarEnvio,
 } from "./relatos";
 
@@ -109,5 +111,96 @@ describe("lerArquivo", () => {
   it("descarta conteúdo inválido", () => {
     expect(lerArquivo("não é json")).toEqual([]);
     expect(lerArquivo(JSON.stringify([relato({}), { cnpj: 1 }]))).toHaveLength(1);
+  });
+});
+
+describe("Preço errado?", () => {
+  it("aceita uma contestação sem valor", () => {
+    expect(validarEnvio({ cnpj: CNPJ, combustivel: "etanol", errado: true }, ref)).toEqual({
+      ok: true,
+      cnpj: CNPJ,
+      combustivel: "etanol",
+      valor: 0,
+      errado: true,
+    });
+  });
+
+  it("esconde um preço enviado por uma pessoa e contestado por outra", () => {
+    const relatos = [
+      relato({ autor: "a", valor: 7.9, em: horasAtras(3) }),
+      relato({ autor: "b", tipo: "errado", valor: 0, em: horasAtras(1) }),
+    ];
+    expect(publicar(relatos, agora)).toEqual({});
+  });
+
+  it("mantém o preço quando há mais quem enviou do que quem contestou", () => {
+    const relatos = [
+      relato({ autor: "a", valor: 6.1, em: horasAtras(3) }),
+      relato({ autor: "b", valor: 6.1, em: horasAtras(2) }),
+      relato({ autor: "c", tipo: "errado", valor: 0, em: horasAtras(1) }),
+    ];
+    expect(publicar(relatos, agora)[CNPJ]?.gasolina_comum?.valor).toBe(6.1);
+  });
+
+  it("volta a mostrar quando alguém envia o preço depois da contestação", () => {
+    const relatos = [
+      relato({ autor: "a", valor: 7.9, em: horasAtras(30) }),
+      relato({ autor: "b", tipo: "errado", valor: 0, em: horasAtras(29) }),
+      relato({ autor: "c", valor: 6.2, em: horasAtras(1) }),
+    ];
+    expect(publicar(relatos, agora)[CNPJ]?.gasolina_comum).toMatchObject({
+      valor: 6.2,
+      quantos: 1,
+    });
+  });
+
+  it("uma contestação não substitui o preço da mesma pessoa", () => {
+    const antes = [relato({ autor: "a", em: horasAtras(2) })];
+    const depois = acrescentar(
+      antes,
+      relato({ autor: "a", tipo: "errado", valor: 0, em: horasAtras(1) }),
+      agora,
+    );
+    expect(depois).toHaveLength(2);
+  });
+
+  it("lê contestações do arquivo e descarta tipos desconhecidos", () => {
+    const texto = JSON.stringify([
+      relato({ tipo: "errado", valor: 0 }),
+      { ...relato({}), tipo: "outro" },
+    ]);
+    expect(lerArquivo(texto)).toHaveLength(1);
+  });
+});
+
+describe("moderação", () => {
+  const relatos = [
+    relato({ autor: "a", valor: 7.9, em: horasAtras(3) }),
+    relato({ autor: "b", combustivel: "etanol", valor: 4.5, em: horasAtras(2) }),
+    relato({ autor: "c", cnpj: "22222222000122", valor: 6.0, em: horasAtras(1) }),
+  ];
+
+  it("remove só o combustível pedido", () => {
+    const { restantes, removidos } = remover(relatos, CNPJ, "gasolina_comum");
+    expect(removidos.map((r) => r.autor)).toEqual(["a"]);
+    expect(restantes).toHaveLength(2);
+  });
+
+  it("remove todos os combustíveis do posto", () => {
+    expect(remover(relatos, CNPJ).removidos).toHaveLength(2);
+  });
+
+  it("resume sem identificar quem enviou", () => {
+    const linhas = resumoModeracao(relatos, agora);
+    expect(linhas[0]).toEqual({
+      cnpj: "22222222000122",
+      combustivel: "gasolina_comum",
+      valor: 6.0,
+      data: horasAtras(1),
+      envios: 1,
+      contestacoes: 0,
+      visivel: true,
+    });
+    expect(JSON.stringify(linhas)).not.toContain('"autor"');
   });
 });

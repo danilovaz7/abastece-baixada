@@ -1,45 +1,19 @@
 import { createHash } from "node:crypto";
-import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
+import { conflito, gravar, json, ler, lerBloqueados } from "./_lib/armazenamento.js";
 import dados from "../public/data/postos.json" with { type: "json" };
 import {
   LIMITE_POR_DIA,
   type Relato,
   acrescentar,
   enviosNasUltimas24h,
-  lerArquivo,
   montarReferencia,
   podar,
   publicar,
   validarEnvio,
 } from "./_lib/relatos.js";
 
-const ARQUIVO = "relatos.json";
 const TAMANHO_MAXIMO = 2048;
 const referencia = montarReferencia(dados.postos);
-
-async function ler(): Promise<{ relatos: Relato[]; etag: string | null }> {
-  const resultado = await get(ARQUIVO, { access: "private", useCache: false });
-  if (!resultado || resultado.statusCode !== 200) return { relatos: [], etag: null };
-  const texto = await new Response(resultado.stream).text();
-  return { relatos: lerArquivo(texto), etag: resultado.blob.etag };
-}
-
-async function gravar(relatos: Relato[], etag: string | null): Promise<void> {
-  await put(ARQUIVO, JSON.stringify(relatos), {
-    access: "private",
-    contentType: "application/json",
-    addRandomSuffix: false,
-    cacheControlMaxAge: 60,
-    ...(etag ? { ifMatch: etag } : { allowOverwrite: false }),
-  });
-}
-
-function json(corpo: unknown, status = 200, cache = "no-store"): Response {
-  return new Response(JSON.stringify(corpo), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache },
-  });
-}
 
 function autorDe(request: Request): string {
   const ip =
@@ -89,6 +63,12 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const autor = autorDe(request);
+  // Quem foi bloqueado na moderação recebe "ok", mas nada é gravado.
+  try {
+    if ((await lerBloqueados()).has(autor)) return json({ ok: true });
+  } catch (erro) {
+    console.error("Falha ao ler a lista de bloqueio", erro);
+  }
   for (let tentativa = 0; tentativa < 4; tentativa++) {
     try {
       const agora = new Date();
@@ -106,6 +86,7 @@ export async function POST(request: Request): Promise<Response> {
         valor: validacao.valor,
         em: agora.toISOString(),
         autor,
+        ...(validacao.errado ? { tipo: "errado" as const } : {}),
       };
       const atualizados = acrescentar(vigentes, novo, agora);
       await gravar(atualizados, etag);
@@ -113,10 +94,7 @@ export async function POST(request: Request): Promise<Response> {
       cache = { ate: agora.getTime() + 60_000, corpo: publico };
       return json({ ok: true, posto: publico[validacao.cnpj] ?? {} }, 201);
     } catch (erro) {
-      const conflito =
-        erro instanceof BlobPreconditionFailedError ||
-        (erro instanceof Error && /already exists/i.test(erro.message));
-      if (conflito && tentativa < 3) continue;
+      if (conflito(erro) && tentativa < 3) continue;
       console.error("Falha ao gravar preço informado", erro);
       return json({ erro: "Não foi possível salvar agora. Tente de novo em instantes." }, 503);
     }

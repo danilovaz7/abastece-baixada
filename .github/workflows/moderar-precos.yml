@@ -1,0 +1,53 @@
+name: Moderar preços
+
+# Roda só à mão, pela aba Actions. Só quem tem permissão de escrita no repositório consegue.
+on:
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: "listar mostra os preços informados; apagar remove os de um posto"
+        type: choice
+        options: [listar, apagar]
+        default: listar
+      cnpj:
+        description: "CNPJ do posto (só para apagar; aparece na listagem)"
+        type: string
+        required: false
+      combustivel:
+        description: "Combustível a apagar"
+        type: choice
+        options: [todos, gasolina_comum, gasolina_aditivada, etanol, diesel_s10, gnv]
+        default: todos
+      bloquear:
+        description: "Bloquear quem enviou (novos envios dessa pessoa serão ignorados)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: moderar-precos
+  cancel-in-progress: false
+
+jobs:
+  moderar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://abastece-baixada.vercel.app
+      MODERACAO_TOKEN: ${{ secrets.MODERACAO_TOKEN }}
+      ACAO: ${{ inputs.acao }}
+      CNPJ: ${{ inputs.cnpj }}
+      COMBUSTIVEL: ${{ inputs.combustivel }}
+      BLOQUEAR: ${{ inputs.bloquear }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Conferir o segredo
+        run: |
+          if [ -z "$MODERACAO_TOKEN" ]; then
+            echo "::error::Falta o segredo MODERACAO_TOKEN em Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      - name: Executar
+        run: python3 scripts/moderar.py
