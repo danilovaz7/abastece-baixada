@@ -3,7 +3,7 @@
 Mapa dos postos de combustível mais baratos de Santos, São Vicente, Guarujá e Cubatão, com dados
 públicos da ANP.
 
-> Em construção. Fase 1 (pipeline de dados) concluída; o mapa vem nas próximas fases.
+> Em construção. Fases 1 (dados) e 2 (localização) concluídas; o mapa vem nas próximas fases.
 
 ## Dados
 
@@ -16,6 +16,23 @@ públicos da ANP.
   recente, sempre com a data.
 - **Limitação:** a ANP pesquisa uma amostra de postos, não todos. Em dezembro de 2026 eram cerca de
   44 postos nas quatro cidades.
+
+## Localização
+
+A ANP não informa coordenadas. O endereço de cada posto é geocodificado pelo
+[Nominatim](https://nominatim.org/) (© colaboradores do OpenStreetMap, ODbL), respeitando o limite
+de 1 consulta por segundo. Os resultados ficam em `data/geocache.json`, então só postos novos geram
+consultas.
+
+Cada posto recebe `local.precisao`:
+
+- `endereco`: o próprio posto ou o prédio foi encontrado;
+- `rua`: centro da rua certa na cidade certa (pode ficar longe do número em avenidas longas);
+- `bairro`: só o bairro foi encontrado;
+- `manual`: coordenada definida à mão em `data/geo_manual.json`, no formato
+  `{"CNPJ": {"lat": -23.96, "lon": -46.33}}`. Tem prioridade sobre o resto.
+
+Postos sem localização ficam com `local: null` e aparecem no fim da execução.
 
 Linhas com CNPJ, preço, data ou endereço inválidos são descartadas e contadas no campo
 `descartes` de `public/data/postos.json`.

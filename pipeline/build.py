@@ -18,9 +18,12 @@ from pathlib import Path
 import pandas as pd
 
 from pipeline.anp import PAGINA_LPC, Semana, ler_planilha, links_semanais, montar_postos, normalizar
+from pipeline.geocode import Geocodificador, buscador_nominatim
 
 USER_AGENT = "abastece-baixada/0.1 (+https://github.com/danilovaz7/abastece-baixada)"
 TENTATIVAS = 3
+CACHE_GEO = Path("data/geocache.json")
+GEO_MANUAL = Path("data/geo_manual.json")
 
 
 def baixar(url: str) -> bytes:
@@ -52,11 +55,19 @@ def gerar(semanas: int) -> dict:
         usadas.append(semana)
 
     postos = montar_postos(pd.concat(registros, ignore_index=True))
+    geo = Geocodificador(CACHE_GEO, GEO_MANUAL, buscador_nominatim(USER_AGENT))
+    for posto in postos:
+        posto["local"] = geo.localizar(posto)
+    geo.salvar()
     return {
         "fonte": {
             "nome": "ANP - Levantamento de Preços de Combustíveis",
             "url": PAGINA_LPC,
             "credito": "Dados: Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)",
+        },
+        "geocodificacao": {
+            "nome": "Nominatim / OpenStreetMap",
+            "credito": "Localização: © colaboradores do OpenStreetMap (ODbL)",
         },
         "geradoEm": datetime.now(UTC).isoformat(timespec="seconds"),
         "semanas": [
@@ -86,6 +97,12 @@ def main() -> int:
     print(f"{len(dados['postos'])} postos gravados em {args.saida}", file=sys.stderr)
     for cidade, total in sorted(por_cidade.items()):
         print(f"  {cidade}: {total}", file=sys.stderr)
+    sem_local = [p for p in dados["postos"] if not p["local"]]
+    precisao = Counter(p["local"]["precisao"] for p in dados["postos"] if p["local"])
+    print(f"Localização: {dict(precisao)}; sem localização: {len(sem_local)}", file=sys.stderr)
+    for p in sem_local:
+        e = p["endereco"]
+        print(f"  {p['cnpj']} {e['logradouro']}, {e['numero']} - {e['municipio']}", file=sys.stderr)
     if dados["descartes"]:
         print(f"Linhas descartadas: {dados['descartes']}", file=sys.stderr)
     return 0
