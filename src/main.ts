@@ -10,6 +10,7 @@ import {
   type Dados,
   type Informados,
   NOMES_COMBUSTIVEL,
+  NOMES_FAIXA,
   type Ponto,
   type Posto,
   RAIO_PERTO_KM,
@@ -36,7 +37,7 @@ import {
   resumir,
   semPreco,
 } from "./dados";
-import { criarMapa, desenharPostos, focar, marcarVoce } from "./mapa";
+import { criarMapa, desenharPostos, enquadrar, focar, marcarVoce } from "./mapa";
 
 const status = document.getElementById("atualizacao")!;
 const listaEl = document.getElementById("ranking")!;
@@ -179,7 +180,9 @@ function renderizar(dados: Dados, estado: Estado): Map<string, L.Marker> {
             ? `<strong>${formatarDistancia(distanciaKm(estado.origem, posto.local))}</strong>`
             : `${preco.informado ? '<span class="selo">usuário</span> ' : ""}${haQuanto(preco.data)}`
         }</span>`,
-        `${nomeCurto(posto.nome)}, ${formatarPreco(preco.valor)}`,
+        `${nomeCurto(posto.nome)}, ${formatarPreco(preco.valor)}${
+          faixas.get(posto.cnpj) ? `, ${NOMES_FAIXA[faixas.get(posto.cnpj)!]}` : ""
+        }${preco.informado ? ", informado por usuário" : ""}`,
       );
       item.className = `item item--${faixas.get(posto.cnpj)}`;
       return item;
@@ -188,17 +191,21 @@ function renderizar(dados: Dados, estado: Estado): Map<string, L.Marker> {
   return marcadores;
 }
 
-function mudarModo(modo: "lista" | "mapa"): void {
+function mudarModo(modo: "lista" | "mapa", enquadrarPostos = true): void {
   document.body.dataset.modo = modo;
   for (const botao of document.querySelectorAll<HTMLButtonElement>(".alternar button")) {
     botao.setAttribute("aria-pressed", String(botao.dataset.modo === modo));
   }
-  if (modo === "mapa") mapa.invalidateSize();
+  if (modo === "mapa") {
+    mapa.invalidateSize({ pan: false });
+    // Os postos podem ter sido desenhados com o mapa escondido: enquadra com o tamanho real.
+    if (enquadrarPostos) enquadrar(mapa);
+  }
   window.scrollTo({ top: 0 });
 }
 
 function mostrarNoMapa(marcador: L.Marker): void {
-  if (celular.matches) mudarModo("mapa");
+  if (celular.matches) mudarModo("mapa", false);
   else document.getElementById("mapa")!.scrollIntoView({ block: "nearest" });
   focar(mapa, marcador);
 }

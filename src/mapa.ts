@@ -5,6 +5,7 @@ import {
   type Faixa,
   type Posto,
   NOMES_COMBUSTIVEL,
+  NOMES_FAIXA,
   escapar,
   faixasDePreco,
   nomeBandeira,
@@ -99,6 +100,18 @@ function formularioInformar(posto: Posto, destaque: Combustivel, aberto: boolean
     </details>`;
 }
 
+const LEGENDA = `
+  <details class="legenda" open>
+    <summary>O que as cores dizem</summary>
+    <ul>
+      <li><span class="legenda__amostra etiqueta--barato">5,89</span> Terço mais barato</li>
+      <li><span class="legenda__amostra etiqueta--medio">6,19</span> Na média</li>
+      <li><span class="legenda__amostra etiqueta--caro">6,59</span> Terço mais caro</li>
+      <li><span class="legenda__amostra etiqueta--caro etiqueta--informado">6,09</span> Canto amarelo: informado por usuário</li>
+      <li><span class="ponto legenda__ponto"></span> Sem preço deste combustível</li>
+    </ul>
+  </details>`;
+
 export function criarMapa(elemento: HTMLElement): L.Map {
   const mapa = L.map(elemento, { zoomControl: true }).setView(CENTRO_BAIXADA, 12);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -106,6 +119,16 @@ export function criarMapa(elemento: HTMLElement): L.Map {
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Preços: ANP e usuários',
   }).addTo(mapa);
+  const legenda = new L.Control({ position: "bottomleft" });
+  legenda.onAdd = () => {
+    const div = L.DomUtil.create("div", "leaflet-control");
+    div.innerHTML = LEGENDA;
+    L.DomEvent.disableClickPropagation(div);
+    // No celular a legenda começa fechada, para não cobrir o mapa.
+    if (window.matchMedia("(max-width: 720px)").matches) div.querySelector("details")!.open = false;
+    return div;
+  };
+  legenda.addTo(mapa);
   // Ao abrir o formulário o balão cresce para cima: move o mapa para ele caber na tela.
   mapa.on("popupopen", ({ popup }) => {
     const balao = popup.getElement();
@@ -164,16 +187,36 @@ export function desenharPostos(
       icon: icone(posto, combustivel, faixa),
       zIndexOffset: faixa ? CAMADA_POR_FAIXA[faixa] : 0,
       riseOnHover: true,
-      title: `${nomeCurto(posto.nome)}: ${formatarPreco(posto.precos[combustivel]!.valor)}`,
+      title: `${nomeCurto(posto.nome)}: ${formatarPreco(posto.precos[combustivel]!.valor)}${
+        faixa ? `, ${NOMES_FAIXA[faixa]}` : ""
+      }${posto.precos[combustivel]!.informado ? ", informado por usuário" : ""}`,
       keyboard: true,
     })
       .bindPopup(popup(posto, combustivel, faixa), { maxWidth: 300 })
       .addTo(camada);
     marcadores.set(posto.cnpj, marcador);
   }
-  if (origem) mapa.setView([origem.lat, origem.lon], 14);
-  else if (pontos.length) mapa.fitBounds(L.latLngBounds(pontos), { padding: [32, 32] });
+  ultimoEnquadramento = origem
+    ? { centro: L.latLng(origem.lat, origem.lon) }
+    : pontos.length
+      ? { limites: L.latLngBounds(pontos) }
+      : null;
+  enquadrar(mapa);
   return marcadores;
+}
+
+let ultimoEnquadramento: { centro?: L.LatLng; limites?: L.LatLngBounds } | null = null;
+
+/**
+ * Enquadra os postos desenhados por último. Com o mapa escondido (modo lista no
+ * celular) não há tamanho para calcular: chame de novo quando ele aparecer.
+ */
+export function enquadrar(mapa: L.Map): void {
+  if (!ultimoEnquadramento || mapa.getSize().x === 0) return;
+  if (ultimoEnquadramento.centro) mapa.setView(ultimoEnquadramento.centro, 14);
+  else if (ultimoEnquadramento.limites) {
+    mapa.fitBounds(ultimoEnquadramento.limites, { padding: [32, 32] });
+  }
 }
 
 export function focar(mapa: L.Map, marcador: L.Marker): void {
