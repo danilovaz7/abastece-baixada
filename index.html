@@ -22,7 +22,7 @@
       content="Mapa com o preço da gasolina, do etanol e do diesel nos postos de Santos, São Vicente, Guarujá e Cubatão, a partir da pesquisa semanal da ANP."
     />
   </head>
-  <body>
+  <body data-modo="lista">
     <header class="topo">
       <h1 class="marca">Abastece <span>Baixada</span></h1>
       <p class="atualizacao" id="atualizacao" aria-live="polite">Carregando preços…</p>
@@ -32,11 +32,21 @@
         <legend>Combustível</legend>
         <div class="opcoes" id="combustiveis"></div>
       </fieldset>
-      <fieldset class="grupo">
-        <legend>Cidade</legend>
-        <div class="opcoes" id="cidades"></div>
-      </fieldset>
+      <div class="filtros__linha">
+        <label class="seletor">
+          <span>Cidade</span>
+          <select id="cidade"></select>
+        </label>
+        <button id="perto" class="botao-perto" type="button" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span>Perto de mim</span>
+        </button>
+      </div>
     </nav>
+    <div class="alternar" role="group" aria-label="Ver como">
+      <button type="button" data-modo="lista" aria-pressed="true">Lista</button>
+      <button type="button" data-modo="mapa" aria-pressed="false">Mapa</button>
+    </div>
     <main class="conteudo">
       <section class="lista" aria-labelledby="titulo-lista">
         <h2 id="titulo-lista" class="lista__titulo">Mais barato</h2>
@@ -44,6 +54,11 @@
           <p class="destaque__rotulo">Carregando preços…</p>
         </div>
         <p id="resumo" class="resumo"></p>
+        <div id="ordem" class="ordem" role="group" aria-label="Ordenar por" hidden>
+          <span>Ordenar:</span>
+          <button type="button" data-ordem="preco" aria-pressed="true">Preço</button>
+          <button type="button" data-ordem="distancia" aria-pressed="false">Distância</button>
+        </div>
         <ol id="ranking" class="ranking" aria-label="Postos do mais barato ao mais caro">
           <li class="ranking__vazio">Carregando preços…</li>
         </ol>

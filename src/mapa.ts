@@ -135,6 +135,7 @@ export function desenharPostos(
   combustivel: Combustivel,
   faixas: Map<string, Faixa> = faixasDePreco(postos, combustivel),
   semPreco: Posto[] = [],
+  origem: { lat: number; lon: number } | null = null,
 ): Map<string, L.Marker> {
   camada.clearLayers();
   const posicoes = espalhar([...postos.filter((p) => p.precos[combustivel]), ...semPreco]);
@@ -170,7 +171,8 @@ export function desenharPostos(
       .addTo(camada);
     marcadores.set(posto.cnpj, marcador);
   }
-  if (pontos.length) mapa.fitBounds(L.latLngBounds(pontos), { padding: [32, 32] });
+  if (origem) mapa.setView([origem.lat, origem.lon], 14);
+  else if (pontos.length) mapa.fitBounds(L.latLngBounds(pontos), { padding: [32, 32] });
   return marcadores;
 }
 
@@ -180,4 +182,27 @@ export function focar(mapa: L.Map, marcador: L.Marker): void {
   // Abre o balão só depois de o mapa parar, para o ajuste automático caber o balão na tela.
   mapa.once("moveend", () => marcador.openPopup());
   mapa.setView(marcador.getLatLng(), Math.max(mapa.getZoom(), 15), { animate: animar });
+}
+
+let voce: L.Marker | null = null;
+
+const ICONE_VOCE = L.divIcon({
+  className: "",
+  html: '<span class="voce"></span>',
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+});
+
+/** Mostra (ou tira, com null) o ponto de onde a pessoa está. */
+export function marcarVoce(mapa: L.Map, ponto: { lat: number; lon: number } | null): void {
+  voce?.remove();
+  voce = null;
+  if (!ponto) return;
+  voce = L.marker([ponto.lat, ponto.lon], {
+    icon: ICONE_VOCE,
+    zIndexOffset: 3000,
+    interactive: false,
+    keyboard: false,
+    alt: "Você está aqui",
+  }).addTo(mapa);
 }

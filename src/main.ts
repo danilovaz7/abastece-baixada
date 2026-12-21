@@ -10,7 +10,13 @@ import {
   type Dados,
   type Informados,
   NOMES_COMBUSTIVEL,
+  type Ponto,
   type Posto,
+  RAIO_PERTO_KM,
+  distanciaKm,
+  formatarDistancia,
+  maisBaratoPerto,
+  porDistancia,
   nomeBandeira,
   TANQUE_LITROS,
   carregarDados,
@@ -30,7 +36,7 @@ import {
   resumir,
   semPreco,
 } from "./dados";
-import { criarMapa, desenharPostos, focar } from "./mapa";
+import { criarMapa, desenharPostos, focar, marcarVoce } from "./mapa";
 
 const status = document.getElementById("atualizacao")!;
 const listaEl = document.getElementById("ranking")!;
@@ -41,7 +47,10 @@ const semPrecoEl = document.getElementById("sem-preco") as HTMLDetailsElement;
 const semPrecoResumo = document.getElementById("sem-preco-resumo")!;
 const semPrecoLista = document.getElementById("sem-preco-lista")!;
 const combustiveisEl = document.getElementById("combustiveis")!;
-const cidadesEl = document.getElementById("cidades")!;
+const cidadeEl = document.getElementById("cidade") as HTMLSelectElement;
+const pertoEl = document.getElementById("perto") as HTMLButtonElement;
+const ordemEl = document.getElementById("ordem")!;
+const celular = window.matchMedia("(max-width: 720px)");
 
 const mapa = criarMapa(document.getElementById("mapa")!);
 const camada = L.layerGroup().addTo(mapa);
@@ -49,6 +58,9 @@ const camada = L.layerGroup().addTo(mapa);
 interface Estado {
   combustivel: Combustivel;
   cidade: string | null;
+  /** Onde a pessoa está, se ela tocou em "Perto de mim". Fica só no navegador. */
+  origem: Ponto | null;
+  ordem: "preco" | "distancia";
 }
 
 function lerEstado(disponiveis: Combustivel[]): Estado {
@@ -59,6 +71,8 @@ function lerEstado(disponiveis: Combustivel[]): Estado {
     combustivel:
       combustivel && disponiveis.includes(combustivel) ? combustivel : disponiveis[0],
     cidade: cidade && (CIDADES as readonly string[]).includes(cidade) ? cidade : null,
+    origem: null,
+    ordem: "preco",
   };
 }
 
@@ -104,13 +118,26 @@ function renderizar(dados: Dados, estado: Estado): Map<string, L.Marker> {
     estado.combustivel,
     faixas,
     faltando,
+    estado.origem,
   );
   renderizarSemPreco(faltando, marcadores, estado.combustivel);
 
-  const onde = estado.cidade ?? "toda a Baixada";
+  const perto = estado.origem ? maisBaratoPerto(ordenados, estado.origem) : undefined;
+  const destaque = perto ?? ordenados[0];
+  const onde = perto
+    ? `a até ${RAIO_PERTO_KM} km de você`
+    : `· ${estado.cidade ?? "toda a Baixada"}`;
   const barato = estado.combustivel.startsWith("gasolina") ? "mais barata" : "mais barato";
-  tituloLista.textContent = `${NOMES_COMBUSTIVEL[estado.combustivel]} ${barato} · ${onde}`;
-  renderizarDestaque(ordenados[0], estado, marcadores);
+  tituloLista.textContent = `${NOMES_COMBUSTIVEL[estado.combustivel]} ${barato} ${onde}`;
+  renderizarDestaque(destaque, estado, marcadores);
+  ordemEl.hidden = !estado.origem;
+  for (const botao of ordemEl.querySelectorAll<HTMLButtonElement>("button")) {
+    botao.setAttribute("aria-pressed", String(botao.dataset.ordem === estado.ordem));
+  }
+  const lista =
+    estado.origem && estado.ordem === "distancia"
+      ? porDistancia(ordenados, estado.origem)
+      : ordenados;
 
   const resumo = resumir(ordenados, estado.combustivel);
   const quantos = `${ordenados.length} ${ordenados.length === 1 ? "posto" : "postos"} com preço`;
@@ -133,7 +160,9 @@ function renderizar(dados: Dados, estado: Estado): Map<string, L.Marker> {
   }
 
   listaEl.replaceChildren(
-    ...ordenados.slice(1).map((posto) => {
+    ...lista
+      .filter((posto) => posto !== destaque)
+      .map((posto) => {
       const preco = posto.precos[estado.combustivel]!;
       const marcador = marcadores.get(posto.cnpj);
       const item = linhaDoPosto(
@@ -145,7 +174,11 @@ function renderizar(dados: Dados, estado: Estado): Map<string, L.Marker> {
         )}${
           marcador ? "" : " · sem local no mapa"
         }</span>
-        <span class="item__data">${preco.informado ? '<span class="selo">usuário</span> ' : ""}${haQuanto(preco.data)}</span>`,
+        <span class="item__data">${
+          estado.origem && posto.local
+            ? `<strong>${formatarDistancia(distanciaKm(estado.origem, posto.local))}</strong>`
+            : `${preco.informado ? '<span class="selo">usuário</span> ' : ""}${haQuanto(preco.data)}`
+        }</span>`,
         `${nomeCurto(posto.nome)}, ${formatarPreco(preco.valor)}`,
       );
       item.className = `item item--${faixas.get(posto.cnpj)}`;
@@ -155,8 +188,18 @@ function renderizar(dados: Dados, estado: Estado): Map<string, L.Marker> {
   return marcadores;
 }
 
+function mudarModo(modo: "lista" | "mapa"): void {
+  document.body.dataset.modo = modo;
+  for (const botao of document.querySelectorAll<HTMLButtonElement>(".alternar button")) {
+    botao.setAttribute("aria-pressed", String(botao.dataset.modo === modo));
+  }
+  if (modo === "mapa") mapa.invalidateSize();
+  window.scrollTo({ top: 0 });
+}
+
 function mostrarNoMapa(marcador: L.Marker): void {
-  document.getElementById("mapa")!.scrollIntoView({ block: "nearest" });
+  if (celular.matches) mudarModo("mapa");
+  else document.getElementById("mapa")!.scrollIntoView({ block: "nearest" });
   focar(mapa, marcador);
 }
 
@@ -179,7 +222,11 @@ function renderizarDestaque(
       preco.unidade.includes("m³") ? "/m³" : "/litro"
     }</small></p>
     <p class="destaque__nome">${escapar(nomeCurto(posto.nome))}</p>
-    <p class="destaque__onde">${escapar(ondeFica(posto))}</p>
+    <p class="destaque__onde">${escapar(ondeFica(posto))}${
+      estado.origem && posto.local
+        ? ` · <strong>${formatarDistancia(distanciaKm(estado.origem, posto.local))} de você</strong>`
+        : ""
+    }</p>
     <p class="destaque__data">${preco.informado ? '<span class="selo">usuário</span> ' : ""}${escapar(origemDoPreco(preco))}</p>
     <div class="destaque__acoes">
       <a class="botao botao--primario" href="${escapar(linkRota(posto))}" target="_blank" rel="noopener">Como chegar</a>
@@ -253,16 +300,63 @@ function iniciar(anp: Dados, informados: Informados): void {
       renderizar(dados, estado);
     },
   );
-  botoesDeOpcao(
-    cidadesEl,
-    "cidade",
-    [{ valor: "", rotulo: "Todas" }, ...CIDADES.map((c) => ({ valor: c, rotulo: c }))],
-    estado.cidade ?? "",
-    (valor) => {
-      estado.cidade = valor || null;
-      renderizar(dados, estado);
-    },
+  cidadeEl.replaceChildren(
+    ...[["", "Toda a Baixada"], ...CIDADES.map((c) => [c, c])].map(([valor, rotulo]) => {
+      const opcao = new Option(rotulo, valor, false, valor === (estado.cidade ?? ""));
+      return opcao;
+    }),
   );
+  cidadeEl.addEventListener("change", () => {
+    estado.cidade = cidadeEl.value || null;
+    renderizar(dados, estado);
+  });
+
+  pertoEl.addEventListener("click", () => {
+    if (estado.origem) {
+      estado.origem = null;
+      estado.ordem = "preco";
+      pertoEl.setAttribute("aria-pressed", "false");
+      marcarVoce(mapa, null);
+      renderizar(dados, estado);
+      return;
+    }
+    if (!("geolocation" in navigator)) {
+      resumoEl.textContent = "Seu navegador não informa a localização.";
+      return;
+    }
+    pertoEl.disabled = true;
+    pertoEl.querySelector("span")!.textContent = "Localizando…";
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        estado.origem = { lat: coords.latitude, lon: coords.longitude };
+        estado.ordem = "distancia";
+        pertoEl.disabled = false;
+        pertoEl.querySelector("span")!.textContent = "Perto de mim";
+        pertoEl.setAttribute("aria-pressed", "true");
+        marcarVoce(mapa, estado.origem);
+        renderizar(dados, estado);
+      },
+      (erro) => {
+        pertoEl.disabled = false;
+        pertoEl.querySelector("span")!.textContent = "Perto de mim";
+        resumoEl.textContent =
+          erro.code === erro.PERMISSION_DENIED
+            ? "Sem permissão para usar sua localização. Libere nas configurações do navegador."
+            : "Não foi possível achar sua localização agora.";
+      },
+      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 300_000 },
+    );
+  });
+
+  for (const botao of ordemEl.querySelectorAll<HTMLButtonElement>("button")) {
+    botao.addEventListener("click", () => {
+      estado.ordem = botao.dataset.ordem as Estado["ordem"];
+      renderizar(dados, estado);
+    });
+  }
+  for (const botao of document.querySelectorAll<HTMLButtonElement>(".alternar button")) {
+    botao.addEventListener("click", () => mudarModo(botao.dataset.modo as "lista" | "mapa"));
+  }
 
   const atualizarStatus = () => {
     const semana = dados.semanas[0];
