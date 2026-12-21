@@ -991,3 +991,13 @@ button.item__botao:focus-visible {
   border: 2px solid var(--tinta);
   border-radius: 2px;
 }
+
+.transparencia {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--amarelo);
+  background: #fff;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--cinza);
+}

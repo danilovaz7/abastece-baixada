@@ -40,6 +40,7 @@ import {
 import { criarMapa, desenharPostos, enquadrar, focar, marcarVoce } from "./mapa";
 
 const status = document.getElementById("atualizacao")!;
+const transparenciaEl = document.getElementById("transparencia")!;
 const listaEl = document.getElementById("ranking")!;
 const tituloLista = document.getElementById("titulo-lista")!;
 const resumoEl = document.getElementById("resumo")!;
@@ -292,6 +293,25 @@ function renderizarSemPreco(
   );
 }
 
+/** De onde vêm os números, sem esconder que a ANP pesquisa só uma amostra. */
+function textoTransparencia(dados: Dados): string {
+  const daAnp = dados.postos.filter((p) =>
+    Object.values(p.precos).some((preco) => preco && !preco.informado),
+  ).length;
+  const deUsuarios = dados.postos.filter((p) =>
+    Object.values(p.precos).some((preco) => preco?.informado),
+  ).length;
+  const semana = dados.semanas[0];
+  const quando = semana?.fim ? `, na semana até ${formatarData(semana.fim)}` : "";
+  return `Sobre os dados: a ANP pesquisa uma amostra. Ela trouxe preço de ${daAnp} dos ${
+    dados.postos.length
+  } postos da região${quando}.${
+    deUsuarios
+      ? ` Outros preços, de ${deUsuarios} ${deUsuarios === 1 ? "posto" : "postos"}, foram informados por usuários.`
+      : ""
+  } Os demais aparecem sem preço até alguém informar.`;
+}
+
 function iniciar(anp: Dados, informados: Informados): void {
   const dados: Dados = { ...anp, postos: mesclarInformados(anp.postos, informados) };
   const disponiveis = combustiveisDisponiveis(dados.postos);
@@ -372,6 +392,7 @@ function iniciar(anp: Dados, informados: Informados): void {
     status.textContent = semana?.fim
       ? `Pesquisa ANP até ${formatarData(semana.fim)} · ${contagem}`
       : contagem;
+    transparenciaEl.textContent = textoTransparencia(dados);
   };
   atualizarStatus();
   renderizar(dados, estado);
