@@ -1,0 +1,32 @@
+name: Corrigir um posto
+description: Posto no lugar errado, fechado ou faltando no mapa.
+labels: ["correção de posto"]
+body:
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: O que está errado?
+      options:
+        - Posto no lugar errado
+        - Posto faltando no mapa
+        - Posto fechado
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: posto
+    attributes:
+      label: Posto
+      description: Nome e endereço do posto (já vem preenchido quando você abre pelo mapa).
+    validations:
+      required: true
+  - type: input
+    id: local
+    attributes:
+      label: Onde ele fica de verdade
+      description: Endereço, ou um link do Google Maps ou do OpenStreetMap apontando o posto.
+  - type: textarea
+    id: detalhes
+    attributes:
+      label: Detalhes
+      description: Bandeira, se mudou de nome etc. Não coloque dados pessoais.

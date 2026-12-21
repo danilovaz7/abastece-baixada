@@ -538,9 +538,9 @@
   "precisao": "endereco"
  },
  "58190083000109|RUA PROF.ARIST.DE MENEZES|36|SANTOS": {
-  "lat": -23.9862,
-  "lon": -46.301787,
-  "precisao": "bairro"
+  "lat": -23.977899,
+  "lon": -46.300115,
+  "precisao": "rua"
  },
  "58199522000144|PRACA LIONS CLUB|01|SANTOS": {
   "lat": -23.931235,

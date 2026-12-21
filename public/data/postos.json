@@ -9,10 +9,10 @@
   "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/arquivos-dados-cadastrais-dos-revendedores-varejistas-de-combustiveis-automotivos/dados-cadastrais-revendedores-varejistas-combustiveis-automoveis.csv"
  },
  "geocodificacao": {
-  "nome": "Nominatim / OpenStreetMap",
+  "nome": "OpenStreetMap (postos mapeados) e Nominatim (endereços)",
   "credito": "Localização: © colaboradores do OpenStreetMap (ODbL)"
  },
- "geradoEm": "2026-12-21T19:01:41+00:00",
+ "geradoEm": "2026-12-21T19:36:38+00:00",
  "semanas": [
   {
    "inicio": "2026-12-13",
@@ -74,9 +74,9 @@
     }
    },
    "local": {
-    "lat": -23.892585,
-    "lon": -46.428199,
-    "precisao": "rua"
+    "lat": -23.892389,
+    "lon": -46.426623,
+    "precisao": "posto"
    }
   },
   {
@@ -169,9 +169,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.857225,
-    "lon": -46.360774,
-    "precisao": "rua"
+    "lat": -23.849036,
+    "lon": -46.375794,
+    "precisao": "posto"
    }
   },
   {
@@ -190,9 +190,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.909049,
-    "lon": -46.446205,
-    "precisao": "rua"
+    "lat": -23.914196,
+    "lon": -46.441485,
+    "precisao": "posto"
    }
   },
   {
@@ -232,9 +232,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.877323,
-    "lon": -46.424722,
-    "precisao": "rua"
+    "lat": -23.876591,
+    "lon": -46.425583,
+    "precisao": "posto"
    }
   },
   {
@@ -367,7 +367,7 @@
    "local": {
     "lat": -23.882012,
     "lon": -46.421116,
-    "precisao": "endereco"
+    "precisao": "posto"
    }
   },
   {
@@ -449,9 +449,9 @@
     }
    },
    "local": {
-    "lat": -23.877323,
-    "lon": -46.424722,
-    "precisao": "rua"
+    "lat": -23.889184,
+    "lon": -46.419981,
+    "precisao": "posto"
    }
   },
   {
@@ -470,9 +470,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.990548,
-    "lon": -46.259573,
-    "precisao": "rua"
+    "lat": -23.991614,
+    "lon": -46.258639,
+    "precisao": "posto"
    }
   },
   {
@@ -512,9 +512,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.9433,
-    "lon": -46.292727,
-    "precisao": "rua"
+    "lat": -23.95329,
+    "lon": -46.291806,
+    "precisao": "posto"
    }
   },
   {
@@ -598,7 +598,7 @@
    "local": {
     "lat": -23.982287,
     "lon": -46.233378,
-    "precisao": "endereco"
+    "precisao": "posto"
    }
   },
   {
@@ -654,9 +654,9 @@
     }
    },
    "local": {
-    "lat": -23.969484,
-    "lon": -46.279377,
-    "precisao": "rua"
+    "lat": -23.986676,
+    "lon": -46.265619,
+    "precisao": "posto"
    }
   },
   {
@@ -733,9 +733,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.991529,
-    "lon": -46.269599,
-    "precisao": "rua"
+    "lat": -23.99011,
+    "lon": -46.286777,
+    "precisao": "posto"
    }
   },
   {
@@ -754,9 +754,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.962766,
-    "lon": -46.276301,
-    "precisao": "bairro"
+    "lat": -23.961904,
+    "lon": -46.273943,
+    "precisao": "posto"
    }
   },
   {
@@ -807,9 +807,9 @@
     }
    },
    "local": {
-    "lat": -23.962766,
-    "lon": -46.276301,
-    "precisao": "bairro"
+    "lat": -23.961825,
+    "lon": -46.2738,
+    "precisao": "posto"
    }
   },
   {
@@ -830,7 +830,7 @@
    "local": {
     "lat": -23.981824,
     "lon": -46.231818,
-    "precisao": "endereco"
+    "precisao": "posto"
    }
   },
   {
@@ -891,9 +891,9 @@
     }
    },
    "local": {
-    "lat": -23.990548,
-    "lon": -46.259573,
-    "precisao": "rua"
+    "lat": -23.991973,
+    "lon": -46.258348,
+    "precisao": "posto"
    }
   },
   {
@@ -929,9 +929,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.990548,
-    "lon": -46.259573,
-    "precisao": "rua"
+    "lat": -23.993121,
+    "lon": -46.257747,
+    "precisao": "posto"
    }
   },
   {
@@ -950,9 +950,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.977205,
-    "lon": -46.223476,
-    "precisao": "endereco"
+    "lat": -23.977365,
+    "lon": -46.223585,
+    "precisao": "posto"
    }
   },
   {
@@ -1239,9 +1239,9 @@
     }
    },
    "local": {
-    "lat": -24.00803,
-    "lon": -46.27516,
-    "precisao": "rua"
+    "lat": -24.004983,
+    "lon": -46.273962,
+    "precisao": "posto"
    }
   },
   {
@@ -1365,9 +1365,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.974481,
-    "lon": -46.301021,
-    "precisao": "rua"
+    "lat": -23.974558,
+    "lon": -46.303806,
+    "precisao": "posto"
    }
   },
   {
@@ -1386,9 +1386,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.931235,
-    "lon": -46.336131,
-    "precisao": "bairro"
+    "lat": -23.931427,
+    "lon": -46.337353,
+    "precisao": "posto"
    }
   },
   {
@@ -1409,7 +1409,7 @@
    "local": {
     "lat": -23.983217,
     "lon": -46.309185,
-    "precisao": "endereco"
+    "precisao": "posto"
    }
   },
   {
@@ -1470,9 +1470,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.931235,
-    "lon": -46.336131,
-    "precisao": "bairro"
+    "lat": -23.93247,
+    "lon": -46.33714,
+    "precisao": "posto"
    }
   },
   {
@@ -1570,9 +1570,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.983307,
-    "lon": -46.297166,
-    "precisao": "rua"
+    "lat": -23.985269,
+    "lon": -46.295274,
+    "precisao": "posto"
    }
   },
   {
@@ -1614,7 +1614,7 @@
    "local": {
     "lat": -23.938766,
     "lon": -46.324633,
-    "precisao": "endereco"
+    "precisao": "posto"
    }
   },
   {
@@ -1633,9 +1633,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.957904,
-    "lon": -46.320107,
-    "precisao": "rua"
+    "lat": -23.954746,
+    "lon": -46.320031,
+    "precisao": "posto"
    }
   },
   {
@@ -1691,9 +1691,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.941145,
-    "lon": -46.334741,
-    "precisao": "rua"
+    "lat": -23.942016,
+    "lon": -46.334938,
+    "precisao": "posto"
    }
   },
   {
@@ -1712,9 +1712,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.941145,
-    "lon": -46.334741,
-    "precisao": "rua"
+    "lat": -23.940723,
+    "lon": -46.334361,
+    "precisao": "posto"
    }
   },
   {
@@ -1733,9 +1733,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.941145,
-    "lon": -46.334741,
-    "precisao": "rua"
+    "lat": -23.94153,
+    "lon": -46.334545,
+    "precisao": "posto"
    }
   },
   {
@@ -1817,9 +1817,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.951291,
-    "lon": -46.342627,
-    "precisao": "rua"
+    "lat": -23.94784,
+    "lon": -46.33695,
+    "precisao": "posto"
    }
   },
   {
@@ -1940,7 +1940,7 @@
    "local": {
     "lat": -23.969194,
     "lon": -46.312437,
-    "precisao": "endereco"
+    "precisao": "posto"
    }
   },
   {
@@ -1970,9 +1970,9 @@
     }
    },
    "local": {
-    "lat": -23.965393,
-    "lon": -46.31668,
-    "precisao": "rua"
+    "lat": -23.975455,
+    "lon": -46.302476,
+    "precisao": "posto"
    }
   },
   {
@@ -1991,9 +1991,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.975532,
-    "lon": -46.298943,
-    "precisao": "rua"
+    "lat": -23.975886,
+    "lon": -46.298249,
+    "precisao": "posto"
    }
   },
   {
@@ -2075,9 +2075,9 @@
     }
    },
    "local": {
-    "lat": -23.932192,
-    "lon": -46.336387,
-    "precisao": "rua"
+    "lat": -23.933047,
+    "lon": -46.334257,
+    "precisao": "posto"
    }
   },
   {
@@ -2140,7 +2140,7 @@
    "local": {
     "lat": -23.976944,
     "lon": -46.311576,
-    "precisao": "endereco"
+    "precisao": "posto"
    }
   },
   {
@@ -2180,9 +2180,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.955949,
-    "lon": -46.337746,
-    "precisao": "rua"
+    "lat": -23.953597,
+    "lon": -46.337536,
+    "precisao": "posto"
    }
   },
   {
@@ -2201,9 +2201,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.948031,
-    "lon": -46.370687,
-    "precisao": "rua"
+    "lat": -23.945246,
+    "lon": -46.368351,
+    "precisao": "posto"
    }
   },
   {
@@ -2222,9 +2222,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.969748,
-    "lon": -46.304044,
-    "precisao": "rua"
+    "lat": -23.958357,
+    "lon": -46.320371,
+    "precisao": "posto"
    }
   },
   {
@@ -2243,9 +2243,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.931381,
-    "lon": -46.356345,
-    "precisao": "rua"
+    "lat": -23.931832,
+    "lon": -46.357129,
+    "precisao": "posto"
    }
   },
   {
@@ -2285,9 +2285,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.9862,
-    "lon": -46.301787,
-    "precisao": "bairro"
+    "lat": -23.979376,
+    "lon": -46.300394,
+    "precisao": "posto"
    }
   },
   {
@@ -2327,9 +2327,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.935055,
-    "lon": -46.361989,
-    "precisao": "rua"
+    "lat": -23.944326,
+    "lon": -46.367499,
+    "precisao": "posto"
    }
   },
   {
@@ -2364,9 +2364,9 @@
     }
    },
    "local": {
-    "lat": -23.935055,
-    "lon": -46.361989,
-    "precisao": "rua"
+    "lat": -23.935151,
+    "lon": -46.36245,
+    "precisao": "posto"
    }
   },
   {
@@ -2469,9 +2469,9 @@
     }
    },
    "local": {
-    "lat": -23.945819,
-    "lon": -46.321646,
-    "precisao": "rua"
+    "lat": -23.944029,
+    "lon": -46.321311,
+    "precisao": "posto"
    }
   },
   {
@@ -2569,9 +2569,9 @@
     }
    },
    "local": {
-    "lat": -23.959288,
-    "lon": -46.338161,
-    "precisao": "rua"
+    "lat": -23.956106,
+    "lon": -46.337313,
+    "precisao": "posto"
    }
   },
   {
@@ -2627,9 +2627,9 @@
     }
    },
    "local": {
-    "lat": -23.929445,
-    "lon": -46.343031,
-    "precisao": "rua"
+    "lat": -23.931132,
+    "lon": -46.347982,
+    "precisao": "posto"
    }
   },
   {
@@ -2729,7 +2729,7 @@
    "local": {
     "lat": -23.987105,
     "lon": -46.303389,
-    "precisao": "endereco"
+    "precisao": "posto"
    }
   },
   {
@@ -2769,9 +2769,9 @@
     }
    },
    "local": {
-    "lat": -23.944654,
-    "lon": -46.335158,
-    "precisao": "rua"
+    "lat": -23.9461,
+    "lon": -46.335205,
+    "precisao": "posto"
    }
   },
   {
@@ -2790,9 +2790,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.945819,
-    "lon": -46.321646,
-    "precisao": "rua"
+    "lat": -23.954615,
+    "lon": -46.322378,
+    "precisao": "posto"
    }
   },
   {
@@ -2813,7 +2813,7 @@
    "local": {
     "lat": -23.962888,
     "lon": -46.31823,
-    "precisao": "endereco"
+    "precisao": "posto"
    }
   },
   {
@@ -2869,9 +2869,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.964001,
-    "lon": -46.382605,
-    "precisao": "rua"
+    "lat": -23.962499,
+    "lon": -46.380329,
+    "precisao": "posto"
    }
   },
   {
@@ -2911,9 +2911,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.955938,
-    "lon": -46.375203,
-    "precisao": "rua"
+    "lat": -23.95378,
+    "lon": -46.374716,
+    "precisao": "posto"
    }
   },
   {
@@ -2976,7 +2976,7 @@
    "local": {
     "lat": -23.959404,
     "lon": -46.398276,
-    "precisao": "endereco"
+    "precisao": "posto"
    }
   },
   {
@@ -3058,9 +3058,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.950654,
-    "lon": -46.397589,
-    "precisao": "rua"
+    "lat": -23.950626,
+    "lon": -46.407294,
+    "precisao": "posto"
    }
   },
   {
@@ -3099,7 +3099,11 @@
      "data": "2026-12-14"
     }
    },
-   "local": null
+   "local": {
+    "lat": -23.963227,
+    "lon": -46.385942,
+    "precisao": "posto"
+   }
   },
   {
    "cnpj": "49174410000148",
@@ -3159,9 +3163,9 @@
     }
    },
    "local": {
-    "lat": -23.982936,
-    "lon": -46.393116,
-    "precisao": "rua"
+    "lat": -23.985158,
+    "lon": -46.395884,
+    "precisao": "posto"
    }
   },
   {
@@ -3216,7 +3220,11 @@
     "uf": "SP"
    },
    "precos": {},
-   "local": null
+   "local": {
+    "lat": -23.971241,
+    "lon": -46.391318,
+    "precisao": "posto"
+   }
   },
   {
    "cnpj": "44683198000120",
@@ -3250,9 +3258,9 @@
     }
    },
    "local": {
-    "lat": -23.968946,
-    "lon": -46.375117,
-    "precisao": "rua"
+    "lat": -23.970785,
+    "lon": -46.370936,
+    "precisao": "posto"
    }
   },
   {
@@ -3398,9 +3406,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.963812,
-    "lon": -46.409248,
-    "precisao": "rua"
+    "lat": -23.967436,
+    "lon": -46.403091,
+    "precisao": "posto"
    }
   },
   {
@@ -3482,9 +3490,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.969026,
-    "lon": -46.362081,
-    "precisao": "rua"
+    "lat": -23.96859,
+    "lon": -46.359105,
+    "precisao": "posto"
    }
   },
   {
@@ -3503,9 +3511,9 @@
    },
    "precos": {},
    "local": {
-    "lat": -23.968946,
-    "lon": -46.375117,
-    "precisao": "rua"
+    "lat": -23.970815,
+    "lon": -46.37095,
+    "precisao": "posto"
    }
   },
   {
@@ -3526,7 +3534,7 @@
    "local": {
     "lat": -23.982063,
     "lon": -46.487705,
-    "precisao": "endereco"
+    "precisao": "posto"
    }
   },
   {

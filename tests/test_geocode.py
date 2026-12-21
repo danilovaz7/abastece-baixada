@@ -111,3 +111,8 @@ def test_falha_de_rede_nao_vai_para_o_cache(tmp_path):
     geo = Geocodificador(tmp_path / "c.json", tmp_path / "m.json", quebra)
     assert geo.localizar(posto()) is None
     assert geo.cache == {}
+
+
+def test_expande_abreviacoes_de_titulos():
+    assert expandir("RUA PROF.ARIST.DE MENEZES") == "RUA PROFESSOR ARISTOTELES DE MENEZES"
+    assert expandir("AV CEL. JOAQUIM MONTENEGRO") == "AVENIDA CORONEL JOAQUIM MONTENEGRO"

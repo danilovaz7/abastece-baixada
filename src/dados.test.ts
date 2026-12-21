@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   type Posto,
   combustiveisDisponiveis,
+  espalhar,
+  linkCorrecao,
   faixasDePreco,
   formatarData,
   formatarPreco,
@@ -179,5 +181,33 @@ describe("origemDoPreco", () => {
     ).toBe("Informado por 3 usuários ontem");
     expect(haQuanto(new Date(2026, 11, 18).toISOString(), agora)).toBe("há 3 dias");
     expect(haQuanto(new Date(2026, 11, 21, 8).toISOString(), agora)).toBe("hoje");
+  });
+});
+
+describe("espalhar", () => {
+  it("separa postos no mesmo ponto e mantém os sozinhos", () => {
+    const comLocal = (cnpj: string, lat: number, lon: number): Posto => ({
+      ...posto(cnpj),
+      local: { lat, lon, precisao: "rua" },
+    });
+    const pontos = espalhar([
+      comLocal("a", -23.9, -46.3),
+      comLocal("b", -23.9, -46.3),
+      comLocal("c", -23.8, -46.2),
+    ]);
+    expect(pontos.get("c")).toEqual([-23.8, -46.2]);
+    expect(pontos.get("a")).not.toEqual(pontos.get("b"));
+    const [lat, lon] = pontos.get("a")!;
+    expect(Math.abs(lat + 23.9)).toBeLessThan(0.001);
+    expect(Math.abs(lon + 46.3)).toBeLessThan(0.001);
+  });
+});
+
+describe("linkCorrecao", () => {
+  it("abre o formulário do GitHub com o posto preenchido", () => {
+    const url = new URL(linkCorrecao(posto("12345678000199")));
+    expect(url.pathname).toBe("/danilovaz7/abastece-baixada/issues/new");
+    expect(url.searchParams.get("template")).toBe("posto.yml");
+    expect(url.searchParams.get("posto")).toContain("12345678000199");
   });
 });
