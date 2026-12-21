@@ -1,0 +1,201 @@
+/* Direção: direto, legível, de beira de estrada. Referência: o totem de preços de um posto. */
+:root {
+  --papel: #f3f0e8;
+  --tinta: #17191c;
+  --amarelo: #ffc83d;
+  --verde: #1d6b45;
+  --cinza: #5b5f66;
+
+  --titulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --texto: "Barlow", system-ui, sans-serif;
+  --raio: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 1rem/1.5 var(--texto);
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+.leaflet-marker-icon:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 12px 16px;
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.marca {
+  margin: 0;
+  font: 700 1.75rem/1 var(--titulo);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.marca span {
+  color: var(--amarelo);
+}
+
+.atualizacao {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.atualizacao--erro {
+  color: var(--amarelo);
+  font-weight: 600;
+}
+
+.conteudo {
+  position: relative;
+  min-height: 0;
+}
+
+.mapa {
+  position: absolute;
+  inset: 0;
+  background: #e5e1d8;
+}
+
+.rodape {
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  color: var(--cinza);
+}
+
+/* Etiqueta de preço no mapa */
+.etiqueta {
+  position: relative;
+  display: block;
+  width: 52px;
+  padding: 2px 0;
+  border: 2px solid var(--tinta);
+  border-radius: var(--raio);
+  font: 700 1rem/1.2 var(--titulo);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.25);
+}
+
+.etiqueta::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-top-color: var(--tinta);
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+
+.etiqueta--barato {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: #fff;
+}
+
+.etiqueta--barato::after {
+  border-top-color: var(--verde);
+}
+
+.etiqueta--medio {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.etiqueta--caro,
+.etiqueta--sem {
+  background: #fff;
+  color: var(--tinta);
+}
+
+/* Ficha do posto (popup) */
+.ficha h2 {
+  margin: 0;
+  font: 700 1.25rem/1.1 var(--titulo);
+}
+
+.ficha p {
+  margin: 4px 0;
+}
+
+.ficha__bandeira {
+  color: var(--cinza);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ficha table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.ficha th,
+.ficha td {
+  padding: 4px 8px 4px 0;
+  border-bottom: 1px solid #ddd8cc;
+  text-align: left;
+}
+
+.ficha thead th {
+  font-size: 0.75rem;
+  color: var(--cinza);
+  font-weight: 600;
+}
+
+.ficha tbody th {
+  font-weight: 400;
+}
+
+.ficha tr.destaque td:nth-child(2) {
+  font-weight: 600;
+}
+
+.ficha__aviso {
+  font-size: 0.8125rem;
+  color: var(--cinza);
+}
+
+.leaflet-container {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaflet-fade-anim .leaflet-popup,
+  .leaflet-zoom-anim .leaflet-zoom-animated {
+    transition: none !important;
+  }
+}

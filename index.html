@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abastece Baixada · postos mais baratos de Santos, São Vicente, Guarujá e Cubatão</title>
+    <meta
+      name="description"
+      content="Mapa com o preço da gasolina, do etanol e do diesel nos postos de Santos, São Vicente, Guarujá e Cubatão, a partir da pesquisa semanal da ANP."
+    />
+  </head>
+  <body>
+    <header class="topo">
+      <h1 class="marca">Abastece <span>Baixada</span></h1>
+      <p class="atualizacao" id="atualizacao" aria-live="polite">Carregando preços…</p>
+    </header>
+    <main class="conteudo">
+      <div id="mapa" class="mapa" role="region" aria-label="Mapa dos postos"></div>
+    </main>
+    <footer class="rodape">
+      Preços: <a href="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas" rel="noopener">pesquisa semanal da ANP</a>,
+      que cobre uma amostra de postos. Mapa e localização: © colaboradores do
+      <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>.
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
