@@ -375,3 +375,10 @@ export function porDistancia(postos: Posto[], origem: Ponto): Posto[] {
   const d = (p: Posto) => (p.local ? distanciaKm(origem, p.local) : Number.POSITIVE_INFINITY);
   return [...postos].sort((a, b) => d(a) - d(b));
 }
+
+/** Faixa de preço em palavras, para quem não distingue as cores. */
+export const NOMES_FAIXA: Record<Faixa, string> = {
+  barato: "entre os mais baratos",
+  medio: "preço na média",
+  caro: "entre os mais caros",
+};

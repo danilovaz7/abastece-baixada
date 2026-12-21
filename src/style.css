@@ -917,3 +917,77 @@ button.item__botao:focus-visible {
 .leaflet-container .leaflet-control-attribution a {
   text-decoration: underline;
 }
+
+/* Legenda das cores */
+.legenda {
+  max-width: 230px;
+  padding: 6px 10px;
+  border: 2px solid var(--tinta);
+  border-radius: var(--raio);
+  background: #fff;
+  font-size: 0.8125rem;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
+}
+
+.legenda summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.legenda summary:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.legenda ul {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 2px;
+  padding: 0;
+  list-style: none;
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+.legenda__amostra {
+  flex: none;
+  width: 40px;
+  padding: 1px 0;
+  border: 2px solid var(--tinta);
+  border-radius: var(--raio);
+  font: 700 0.875rem/1.2 var(--titulo);
+  text-align: center;
+}
+
+.legenda__ponto {
+  flex: none;
+  margin: 0 13px;
+}
+
+.legenda-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  color: var(--cinza);
+}
+
+.legenda-lista > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legenda__cor {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--tinta);
+  border-radius: 2px;
+}
