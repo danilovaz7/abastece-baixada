@@ -1,0 +1,1536 @@
+{
+ "fonte": {
+  "nome": "ANP - Levantamento de Preços de Combustíveis",
+  "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas",
+  "credito": "Dados: Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
+ },
+ "geradoEm": "2026-12-21T17:49:45+00:00",
+ "semanas": [
+  {
+   "inicio": "2026-12-13",
+   "fim": "2026-12-19",
+   "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/revendas_lpc_2026_12_13-2026_12_19.xlsx"
+  },
+  {
+   "inicio": "2026-12-06",
+   "fim": "2026-12-12",
+   "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/revendas_lpc_2026_12_06-2026_12_12.xlsx"
+  },
+  {
+   "inicio": "2026-11-29",
+   "fim": "2026-12-05",
+   "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/revendas_lpc_2026_11_29-2026_12_05.xlsx"
+  },
+  {
+   "inicio": "2026-11-22",
+   "fim": "2026-11-28",
+   "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/revendas_lpc_2026_11_22-2026_11_28.xlsx"
+  }
+ ],
+ "descartes": {},
+ "postos": [
+  {
+   "cnpj": "11011703000131",
+   "nome": "CENTRO AUTOMOTIVO VIAMAR LTDA",
+   "razaoSocial": "CENTRO AUTOMOTIVO VIAMAR LTDA",
+   "bandeira": "BRANCA",
+   "endereco": {
+    "logradouro": "RUA SAO PAULO",
+    "numero": "295",
+    "complemento": "",
+    "bairro": "JARDIM SAO FRANCISCO",
+    "cep": "11500020",
+    "municipio": "Cubatão",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.54,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.89,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "15706515000189",
+   "nome": "AUTO POSTO GUARA VERMELHO LTDA",
+   "razaoSocial": "AUTO POSTO GUARA VERMELHO LTDA",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "AVENIDA NOSSA SENHORA DE FATIMA",
+    "numero": "168",
+    "complemento": "",
+    "bairro": "JARDIM CASQUEIRO",
+    "cep": "11533030",
+    "municipio": "Cubatão",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.79,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.97,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "19809830000192",
+   "nome": "AUTO POSTO CIDADE CUBATAO EIRELI",
+   "razaoSocial": "AUTO POSTO CIDADE CUBATAO EIRELI",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "AVENIDA MARTINS FONTES",
+    "numero": "649",
+    "complemento": "",
+    "bairro": "VILA NOVA",
+    "cep": "11520110",
+    "municipio": "Cubatão",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.49,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.89,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "27091038000173",
+   "nome": "AUTO POSTO MIRALDO EIRELI",
+   "razaoSocial": "AUTO POSTO MIRALDO EIRELI",
+   "bandeira": "ALE",
+   "endereco": {
+    "logradouro": "AVENIDA JOAQUIM MIGUEL COUTO",
+    "numero": "1170",
+    "complemento": "",
+    "bairro": "VILA PAULISTA",
+    "cep": "11510010",
+    "municipio": "Cubatão",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.69,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.59,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "46480414000166",
+   "nome": "POSTO MIRALDO",
+   "razaoSocial": "AUTO POSTO SHALON DA NOVE DE ABRIL LTDA",
+   "bandeira": "RAIZEN",
+   "endereco": {
+    "logradouro": "AVENIDA NOVE DE ABRIL",
+    "numero": "2590",
+    "complemento": "",
+    "bairro": "CENTRO",
+    "cep": "11510003",
+    "municipio": "Cubatão",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.79,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.97,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "47489273000105",
+   "nome": "POSTO MATHIAS",
+   "razaoSocial": "AUTO POSTO MATHIAS LTDA",
+   "bandeira": "IPIRANGA",
+   "endereco": {
+    "logradouro": "AVENIDA JOAQUIM MIGUEL COUTO",
+    "numero": "619",
+    "complemento": "",
+    "bairro": "VILA COUTO",
+    "cep": "11510010",
+    "municipio": "Cubatão",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.78,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.96,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.98,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "47497565000190",
+   "nome": "AUTO POSTO VILA NOVA",
+   "razaoSocial": "AUTO POSTO VILA NOVA LTDA",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "AVENIDA NOVE DE ABRIL",
+    "numero": "2916",
+    "complemento": "",
+    "bairro": "VILA NOVA",
+    "cep": "11520000",
+    "municipio": "Cubatão",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.79,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.69,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "47498829000120",
+   "nome": "POSTO CUBATAO",
+   "razaoSocial": "AUTO POSTO CUBATAO LTDA",
+   "bandeira": "RAIZEN",
+   "endereco": {
+    "logradouro": "AVENIDA NOVE DE ABRIL",
+    "numero": "1845",
+    "complemento": "",
+    "bairro": "CENTRO",
+    "cep": "11510000",
+    "municipio": "Cubatão",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.79,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.97,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "01115249000105",
+   "nome": "AUTO POSTO FALCAO DO TERMINAL LTDA",
+   "razaoSocial": "AUTO POSTO FALCAO DO TERMINAL LTDA",
+   "bandeira": "IPIRANGA",
+   "endereco": {
+    "logradouro": "AVENIDA SANTOS DUMONT",
+    "numero": "3215",
+    "complemento": "",
+    "bairro": "JARDIM BOA ESPERANCA",
+    "cep": "11460005",
+    "municipio": "Guarujá",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.89,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.89,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 7.25,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "01610689000139",
+   "nome": "CARGA PESADA",
+   "razaoSocial": "AUTO POSTO CARGA PESADA DO GUARUJA LTDA",
+   "bandeira": "RAIZEN",
+   "endereco": {
+    "logradouro": "RUA PROF IDALINO PINEZ",
+    "numero": "825",
+    "complemento": "",
+    "bairro": "J BOA ESPERANCA",
+    "cep": "11471030",
+    "municipio": "Guarujá",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.09,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.49,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "06982204000151",
+   "nome": "AUTO POSTO JUSSARA",
+   "razaoSocial": "SOROCOTUBA AUTO POSTO LTDA",
+   "bandeira": "BRANCA",
+   "endereco": {
+    "logradouro": "RUA NOVE",
+    "numero": "139",
+    "complemento": "QUADRA04 LOTE 03 A 06",
+    "bairro": "JARDIM MAR E CEU",
+    "cep": "11444505",
+    "municipio": "Guarujá",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.19,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 3.89,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.09,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "09345937000173",
+   "nome": "POSTO DE SERVIÇOS PEROLA DO ATLANTICO",
+   "razaoSocial": "POSTO DE SERVICOS PEROLA DO ATLANTICO LTDA.",
+   "bandeira": "ALE",
+   "endereco": {
+    "logradouro": "RUA OLYMPIA SAMPAIO",
+    "numero": "14",
+    "complemento": "",
+    "bairro": "JARDIM ENSEADA",
+    "cep": "11443150",
+    "municipio": "Guarujá",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.49,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.59,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.79,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.59,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "10317892000102",
+   "nome": "POSTO ILHA GUARUJA LTDA",
+   "razaoSocial": "POSTO ILHA GUARUJA LTDA",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "AVENIDA DOS CAICARAS",
+    "numero": "1085",
+    "complemento": "",
+    "bairro": "JARDIM LAS PALMAS",
+    "cep": "11420440",
+    "municipio": "Guarujá",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.69,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.79,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "14671040000170",
+   "nome": "NOVO GUARUJA AUTO POSTO LTDA",
+   "razaoSocial": "NOVO GUARUJA AUTO POSTO LTDA",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "RUA MARIA ALZIRA DA CONCEICAO",
+    "numero": "8",
+    "complemento": "",
+    "bairro": "PARQUE ENSEADA",
+    "cep": "11443290",
+    "municipio": "Guarujá",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.89,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.59,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.89,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.69,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "15181252000131",
+   "nome": "JOSÉ TELES DE ANDRADE JÚNIOR - EPP",
+   "razaoSocial": "JOSÉ TELES DE ANDRADE JÚNIOR - EPP",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "RUA WASHINGTON",
+    "numero": "691",
+    "complemento": "693 E 695",
+    "bairro": "VILA MAIA",
+    "cep": "11410150",
+    "municipio": "Guarujá",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 8.49,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 5.19,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.59,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 7.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "17860937000130",
+   "nome": "NOVO PORTO AUTO POSTO LTDA",
+   "razaoSocial": "NOVO PORTO AUTO POSTO LTDA",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "AVENIDA DOM PEDRO I",
+    "numero": "941",
+    "complemento": "",
+    "bairro": "CENTRO",
+    "cep": "11440000",
+    "municipio": "Guarujá",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.69,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.89,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.69,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "18018790000106",
+   "nome": "CENTRO AUTOMOTIVO GUARUJA 3 LTDA",
+   "razaoSocial": "CENTRO AUTOMOTIVO GUARUJA 3 LTDA",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "AVENIDA PUGLISI",
+    "numero": "550",
+    "complemento": "",
+    "bairro": "CENTRO",
+    "cep": "11410002",
+    "municipio": "Guarujá",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.79,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.19,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 7.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "21470837000174",
+   "nome": "AUTO POSTO CAJA LTDA",
+   "razaoSocial": "AUTO POSTO CAJA LTDA",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "AVENIDA BIDU SAYAO",
+    "numero": "780",
+    "complemento": "",
+    "bairro": "BALNEARIO PRAIA DO PEREQUE",
+    "cep": "11446480",
+    "municipio": "Guarujá",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.49,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.49,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.79,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.69,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "00135799000123",
+   "nome": "AUTO POSTO BRUMAR LTDA",
+   "razaoSocial": "AUTO POSTO BRUMAR LTDA",
+   "bandeira": "IPIRANGA",
+   "endereco": {
+    "logradouro": "AVENIDA ANA COSTA",
+    "numero": "341",
+    "complemento": "",
+    "bairro": "GONZAGA",
+    "cep": "11055000",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 8.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 5.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.59,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 7.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "00496527000159",
+   "nome": "RICARDO RODRIGUES LOPOES",
+   "razaoSocial": "AUTO POSTO SANTOUR LTDA",
+   "bandeira": "IPIRANGA",
+   "endereco": {
+    "logradouro": "AVENIDA DR CLAUDIO L DA COSTA",
+    "numero": "291",
+    "complemento": "",
+    "bairro": "JABAQUARA",
+    "cep": "11075101",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.89,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.79,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.69,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "01277960000166",
+   "nome": "POSTO TAMBURELLO",
+   "razaoSocial": "AUTO POSTO TAMBURELLO LTDA",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "AVENIDA AFONSO PENA",
+    "numero": "227",
+    "complemento": "",
+    "bairro": "MACUCO",
+    "cep": "11020001",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "02414807000104",
+   "nome": "POSTO PORTAL DO GONZAGA",
+   "razaoSocial": "AUTO POSTO PORTAL DO GONZAGA LTDA.",
+   "bandeira": "IPIRANGA",
+   "endereco": {
+    "logradouro": "AVENIDA DOUTOR BERNARDINO DE CAMPOS",
+    "numero": "642",
+    "complemento": "",
+    "bairro": "POMPEIA",
+    "cep": "11065000",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.59,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.79,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "02839196000138",
+   "nome": "POSTO GLICERIO SANTISTA",
+   "razaoSocial": "AUTO POSTO E CENTRO DE CONVENIENCIA GLICERIO SANTISTA LTDA.",
+   "bandeira": "BRANCA",
+   "endereco": {
+    "logradouro": "AVENIDA GENERAL FRANCISCO GLICERIO",
+    "numero": "369",
+    "complemento": "A 387",
+    "bairro": "JOSE MENINO",
+    "cep": "11065401",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.18,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.18,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.18,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "03542311000170",
+   "nome": "AUTO POSTO NOVO MILENIO LTDA",
+   "razaoSocial": "AUTO POSTO NOVO MILENIO LTDA",
+   "bandeira": "BRANCA",
+   "endereco": {
+    "logradouro": "RUA CONSELHEIRO RODRIGUES ALVES",
+    "numero": "385",
+    "complemento": "",
+    "bairro": "MACUCO",
+    "cep": "11015203",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 3.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 5.84,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "05740272000141",
+   "nome": "POSTO DE SERVIÇOS GÊNESIS",
+   "razaoSocial": "COMERCIO DE COMBUSTIVEIS GENESIS LTDA.",
+   "bandeira": "RAIZEN",
+   "endereco": {
+    "logradouro": "AVENIDA CONSELHEIRO NEBIAS",
+    "numero": "243",
+    "complemento": "",
+    "bairro": "VILA MATIAS",
+    "cep": "11060003",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.59,
+     "unidade": "R$ / litro",
+     "data": "2026-12-07"
+    },
+    "etanol": {
+     "valor": 4.19,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.19,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "07879857000172",
+   "nome": "SUPER POSTO CONSTITUICAO LTDA",
+   "razaoSocial": "SUPER POSTO CONSTITUICAO LTDA",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "RUA DA CONSTITUIÇAO",
+    "numero": "454",
+    "complemento": "",
+    "bairro": "VILA MATHIAS",
+    "cep": "11015472",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.79,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.09,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "08521038000111",
+   "nome": "POSTO TRAVESSIA",
+   "razaoSocial": "POSTO DE SERVICOS TRAVESSIA DE SANTOS LTDA.",
+   "bandeira": "IPIRANGA",
+   "endereco": {
+    "logradouro": "AVENIDA ALMIRANTE SALDANHA DA GAMA",
+    "numero": "200",
+    "complemento": "",
+    "bairro": "PONTA DA PRAIA",
+    "cep": "11030401",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.85,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.75,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "09005834000164",
+   "nome": "AUTO POSTO PRAIAMAR LTDA.",
+   "razaoSocial": "AUTO POSTO PRAIAMAR LTDA.",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "AVENIDA PEDRO LESSA",
+    "numero": "1000",
+    "complemento": "1010",
+    "bairro": "PONTA DA PRAIA",
+    "cep": "11025000",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 3.97,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 5.87,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "10203539000100",
+   "nome": "AUTO POSTO VIA PRAIA LTDA",
+   "razaoSocial": "AUTO POSTO VIA PRAIA LTDA",
+   "bandeira": "IPIRANGA",
+   "endereco": {
+    "logradouro": "RUA ALEXANDRE MARTINS",
+    "numero": "61",
+    "complemento": "",
+    "bairro": "APARECIDA",
+    "cep": "11025201",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 8.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.79,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.89,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "10517064000118",
+   "nome": "AUTO POSTO ESTRELA SANTISTA LTDA",
+   "razaoSocial": "AUTO POSTO ESTRELA SANTISTA LTDA",
+   "bandeira": "IPIRANGA",
+   "endereco": {
+    "logradouro": "RUA AFONSO PENA",
+    "numero": "240",
+    "complemento": "",
+    "bairro": "MACUCO",
+    "cep": "11020000",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.19,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.09,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "11063356000190",
+   "nome": "MAFADI COMERCIO DE PRODUTOS AUTOMOTIVOS LTDA",
+   "razaoSocial": "MAFADI COMERCIO DE PRODUTOS AUTOMOTIVOS LTDA",
+   "bandeira": "BRANCA",
+   "endereco": {
+    "logradouro": "AVENIDA NOSSA SENHORA DE FATIMA",
+    "numero": "673",
+    "complemento": "",
+    "bairro": "CHICO DE PAULA",
+    "cep": "11085203",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 6.68,
+     "unidade": "R$ / litro",
+     "data": "2026-12-16"
+    },
+    "etanol": {
+     "valor": 3.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-16"
+    },
+    "gasolina_comum": {
+     "valor": 5.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-16"
+    }
+   }
+  },
+  {
+   "cnpj": "11102705000136",
+   "nome": "AUTO POSTO VALONGO DE SANTOS LTDA",
+   "razaoSocial": "AUTO POSTO VALONGO DE SANTOS LTDA",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "RUA VISCONDE DE SAO LEOPOLDO",
+    "numero": "350",
+    "complemento": "",
+    "bairro": "CENTRO",
+    "cep": "11010200",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 6.69,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.19,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "12231424000146",
+   "nome": "AUTO POSTO FORENSE LTDA",
+   "razaoSocial": "AUTO POSTO FORENSE LTDA",
+   "bandeira": "BRANCA",
+   "endereco": {
+    "logradouro": "RUA BRAZ CUBAS",
+    "numero": "143",
+    "complemento": "",
+    "bairro": "VILA NOVA",
+    "cep": "11013163",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.09,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.49,
+     "unidade": "R$ / litro",
+     "data": "2026-12-07"
+    },
+    "gasolina_comum": {
+     "valor": 6.19,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "15763107000169",
+   "nome": "AUTO POSTO ILHA DO ATLANTICO LTDA",
+   "razaoSocial": "AUTO POSTO ILHA DO ATLANTICO LTDA",
+   "bandeira": "BRANCA",
+   "endereco": {
+    "logradouro": "RUA BRAZ CUBAS",
+    "numero": "181",
+    "complemento": "",
+    "bairro": "VILA NOVA",
+    "cep": "11013163",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.06,
+     "unidade": "R$ / litro",
+     "data": "2026-12-07"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-07"
+    },
+    "gasolina_comum": {
+     "valor": 5.98,
+     "unidade": "R$ / litro",
+     "data": "2026-12-07"
+    }
+   }
+  },
+  {
+   "cnpj": "17934145000162",
+   "nome": "POSTO SANTO SOL LTDA",
+   "razaoSocial": "POSTO SANTO SOL LTDA",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "AVENIDA MARTINS FONTES",
+    "numero": "975",
+    "complemento": "0",
+    "bairro": "SABOO",
+    "cep": "11085000",
+    "municipio": "Santos",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.58,
+     "unidade": "R$ / litro",
+     "data": "2026-12-07"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.19,
+     "unidade": "R$ / litro",
+     "data": "2026-12-07"
+    },
+    "gasolina_comum": {
+     "valor": 6.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-07"
+    }
+   }
+  },
+  {
+   "cnpj": "04550260000191",
+   "nome": "AUTO POSTO ITARARE",
+   "razaoSocial": "AUTO POSTO ITARARE DE SAO VICENTE LTDA",
+   "bandeira": "RAIZEN",
+   "endereco": {
+    "logradouro": "MARTINS FONTES",
+    "numero": "1572",
+    "complemento": "",
+    "bairro": "BEIRA MAR",
+    "cep": "11340010",
+    "municipio": "São Vicente",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.97,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "06035790000127",
+   "nome": "CENTRO AUTOMOTIVO MARINAS DE SAO VICENTE LTDA",
+   "razaoSocial": "CENTRO AUTOMOTIVO MARINAS DE SAO VICENTE LTDA",
+   "bandeira": "RAIZEN",
+   "endereco": {
+    "logradouro": "AVENIDA CAPITAO-MOR AGUIAR",
+    "numero": "10",
+    "complemento": "",
+    "bairro": "CENTRO",
+    "cep": "11310200",
+    "municipio": "São Vicente",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.49,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.19,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.69,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.49,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "09165024000175",
+   "nome": "AUTO POSTO MAR PEQUENO DE SAO VICENTE LTDA",
+   "razaoSocial": "AUTO POSTO MAR PEQUENO DE SAO VICENTE LTDA",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "AVENIDA TUPINIQUINS",
+    "numero": "1206",
+    "complemento": "",
+    "bairro": "JAPUI",
+    "cep": "11325000",
+    "municipio": "São Vicente",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.44,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "10559732000170",
+   "nome": "AUTO POSTO NAUTICA FREI GASPAR LTDA",
+   "razaoSocial": "AUTO POSTO NAUTICA FREI GASPAR LTDA",
+   "bandeira": "BRANCA",
+   "endereco": {
+    "logradouro": "RUA FREI GASPAR",
+    "numero": "3304",
+    "complemento": "",
+    "bairro": "CIDADE NAUTICA",
+    "cep": "11350000",
+    "municipio": "São Vicente",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.29,
+     "unidade": "R$ / litro",
+     "data": "2026-11-30"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "12699197000188",
+   "nome": "AUTO POSTO LINHA AMARELA",
+   "razaoSocial": "AUTO POSTO LINHA AMARELA LTDA",
+   "bandeira": "RAIZEN",
+   "endereco": {
+    "logradouro": "RUA BENJAMIM CONSTANT",
+    "numero": "230",
+    "complemento": "",
+    "bairro": "CENTRO",
+    "cep": "11310500",
+    "municipio": "São Vicente",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 7.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.97,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "18018789000173",
+   "nome": "AUTO POSTO VICENTE II LTDA.",
+   "razaoSocial": "AUTO POSTO VICENTE II LTDA.",
+   "bandeira": "VIBRA",
+   "endereco": {
+    "logradouro": "RUA JACOB EMERICK",
+    "numero": "569",
+    "complemento": "",
+    "bairro": "CENTRO",
+    "cep": "11310071",
+    "municipio": "São Vicente",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.19,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "21776643000100",
+   "nome": "AUTO SERVICOS PIT STOP LTDA",
+   "razaoSocial": "AUTO SERVICOS PIT STOP LTDA",
+   "bandeira": "IPIRANGA",
+   "endereco": {
+    "logradouro": "AVENIDA DOUTOR AUGUSTO SEVERO",
+    "numero": "880",
+    "complemento": "",
+    "bairro": "PARQUE SAO VICENTE",
+    "cep": "11360300",
+    "municipio": "São Vicente",
+    "uf": "SP"
+   },
+   "precos": {
+    "diesel_s10": {
+     "valor": 6.69,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "etanol": {
+     "valor": 4.29,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.19,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "44683198000120",
+   "nome": "AUTO POSTO PRESIDENTE WILSON LTDA",
+   "razaoSocial": "AUTO POSTO PRESIDENTE WILSON LTDA",
+   "bandeira": "IPIRANGA",
+   "endereco": {
+    "logradouro": "AVENIDA PRESIDENTE WILSON",
+    "numero": "1290",
+    "complemento": "QUADRA60 LOTE 129",
+    "bairro": "CENTRO",
+    "cep": "11320000",
+    "municipio": "São Vicente",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 7.39,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.99,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  },
+  {
+   "cnpj": "45543915033004",
+   "nome": "CARREFOUR COMERCIO E INDUSTRIA LTDA",
+   "razaoSocial": "CARREFOUR COMERCIO E INDUSTRIA LTDA",
+   "bandeira": "BRANCA",
+   "endereco": {
+    "logradouro": "AVENIDA PREFEITO JOSE MONTEIRO",
+    "numero": "1045",
+    "complemento": "SETOR I",
+    "bairro": "JARDIM INDEPENDENCIA",
+    "cep": "11380001",
+    "municipio": "São Vicente",
+    "uf": "SP"
+   },
+   "precos": {
+    "etanol": {
+     "valor": 4.17,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_aditivada": {
+     "valor": 6.44,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    },
+    "gasolina_comum": {
+     "valor": 6.24,
+     "unidade": "R$ / litro",
+     "data": "2026-12-14"
+    }
+   }
+  }
+ ]
+}
