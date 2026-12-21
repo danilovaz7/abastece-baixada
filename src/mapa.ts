@@ -5,6 +5,7 @@ import {
   type Faixa,
   type Posto,
   NOMES_COMBUSTIVEL,
+  escapar,
   faixasDePreco,
   formatarData,
   formatarEndereco,
@@ -20,12 +21,6 @@ const AVISO_PRECISAO: Record<string, string> = {
   rua: "Localização aproximada: centro da rua.",
   bairro: "Localização aproximada: centro do bairro.",
 };
-
-function escapar(texto: string): string {
-  const div = document.createElement("div");
-  div.textContent = texto;
-  return div.innerHTML;
-}
 
 function icone(posto: Posto, combustivel: Combustivel, faixa: Faixa | undefined): L.DivIcon {
   const preco = posto.precos[combustivel];
@@ -77,16 +72,17 @@ export function desenharPostos(
   camada: L.LayerGroup,
   postos: Posto[],
   combustivel: Combustivel,
-): void {
+  faixas: Map<string, Faixa> = faixasDePreco(postos, combustivel),
+): Map<string, L.Marker> {
   camada.clearLayers();
-  const faixas = faixasDePreco(postos, combustivel);
+  const marcadores = new Map<string, L.Marker>();
   const pontos: L.LatLngExpression[] = [];
   for (const posto of postos) {
     if (!posto.local || !posto.precos[combustivel]) continue;
     const ponto: L.LatLngExpression = [posto.local.lat, posto.local.lon];
     pontos.push(ponto);
     const faixa = faixas.get(posto.cnpj);
-    L.marker(ponto, {
+    const marcador = L.marker(ponto, {
       icon: icone(posto, combustivel, faixa),
       zIndexOffset: faixa ? CAMADA_POR_FAIXA[faixa] : 0,
       riseOnHover: true,
@@ -95,6 +91,14 @@ export function desenharPostos(
     })
       .bindPopup(popup(posto, combustivel), { maxWidth: 320 })
       .addTo(camada);
+    marcadores.set(posto.cnpj, marcador);
   }
   if (pontos.length) mapa.fitBounds(L.latLngBounds(pontos), { padding: [32, 32] });
+  return marcadores;
+}
+
+export function focar(mapa: L.Map, marcador: L.Marker): void {
+  const animar = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  mapa.setView(marcador.getLatLng(), Math.max(mapa.getZoom(), 15), { animate: animar });
+  marcador.openPopup();
 }

@@ -53,6 +53,13 @@ const moeda = new Intl.NumberFormat("pt-BR", {
   minimumFractionDigits: 2,
 });
 
+export function escapar(texto: string): string {
+  return texto.replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!,
+  );
+}
+
 export function formatarPreco(valor: number): string {
   return moeda.format(valor);
 }
@@ -109,4 +116,24 @@ export async function carregarDados(url = "/data/postos.json"): Promise<Dados> {
   const resposta = await fetch(url);
   if (!resposta.ok) throw new Error(`Falha ao carregar os preços (HTTP ${resposta.status})`);
   return (await resposta.json()) as Dados;
+}
+
+export const CIDADES = ["Santos", "São Vicente", "Guarujá", "Cubatão"] as const;
+
+export function combustiveisDisponiveis(postos: Posto[]): Combustivel[] {
+  return (Object.keys(NOMES_COMBUSTIVEL) as Combustivel[]).filter((c) =>
+    postos.some((p) => p.precos[c]),
+  );
+}
+
+/** Postos que vendem o combustível, na cidade escolhida (ou em todas), do mais barato ao mais caro. */
+export function ranking(postos: Posto[], combustivel: Combustivel, cidade: string | null): Posto[] {
+  return postos
+    .filter((p) => p.precos[combustivel] && (!cidade || p.endereco.municipio === cidade))
+    .sort(
+      (a, b) =>
+        a.precos[combustivel]!.valor - b.precos[combustivel]!.valor ||
+        b.precos[combustivel]!.data.localeCompare(a.precos[combustivel]!.data) ||
+        a.nome.localeCompare(b.nome, "pt-BR"),
+    );
 }

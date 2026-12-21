@@ -3,7 +3,7 @@
 Mapa dos postos de combustível mais baratos de Santos, São Vicente, Guarujá e Cubatão, com dados
 públicos da ANP.
 
-> Em construção. Fases 1 (dados), 2 (localização) e 3 (mapa) concluídas.
+> Em construção. Fases 1 (dados), 2 (localização), 3 (mapa) e 4 (filtros e lista) concluídas.
 
 ## Dados
 

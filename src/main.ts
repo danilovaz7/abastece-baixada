@@ -4,21 +4,164 @@ import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/700.css";
 import L from "leaflet";
 import "./style.css";
-import { carregarDados, formatarData } from "./dados";
-import { criarMapa, desenharPostos } from "./mapa";
+import {
+  CIDADES,
+  type Combustivel,
+  type Dados,
+  NOMES_COMBUSTIVEL,
+  carregarDados,
+  escapar,
+  combustiveisDisponiveis,
+  faixasDePreco,
+  formatarData,
+  formatarPreco,
+  ranking,
+  titulo,
+} from "./dados";
+import { criarMapa, desenharPostos, focar } from "./mapa";
 
 const status = document.getElementById("atualizacao")!;
+const listaEl = document.getElementById("ranking")!;
+const tituloLista = document.getElementById("titulo-lista")!;
+const combustiveisEl = document.getElementById("combustiveis")!;
+const cidadesEl = document.getElementById("cidades")!;
+
 const mapa = criarMapa(document.getElementById("mapa")!);
 const camada = L.layerGroup().addTo(mapa);
 
+interface Estado {
+  combustivel: Combustivel;
+  cidade: string | null;
+}
+
+function lerEstado(disponiveis: Combustivel[]): Estado {
+  const params = new URLSearchParams(location.search);
+  const combustivel = params.get("combustivel") as Combustivel | null;
+  const cidade = params.get("cidade");
+  return {
+    combustivel:
+      combustivel && disponiveis.includes(combustivel) ? combustivel : disponiveis[0],
+    cidade: cidade && (CIDADES as readonly string[]).includes(cidade) ? cidade : null,
+  };
+}
+
+function gravarEstado(estado: Estado): void {
+  const params = new URLSearchParams();
+  params.set("combustivel", estado.combustivel);
+  if (estado.cidade) params.set("cidade", estado.cidade);
+  history.replaceState(null, "", `?${params}`);
+}
+
+function botoesDeOpcao<T extends string>(
+  alvo: HTMLElement,
+  nome: string,
+  opcoes: { valor: T; rotulo: string }[],
+  atual: T,
+  aoEscolher: (valor: T) => void,
+): void {
+  alvo.replaceChildren(
+    ...opcoes.map(({ valor, rotulo }) => {
+      const label = document.createElement("label");
+      label.className = "opcao";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = nome;
+      input.value = valor;
+      input.checked = valor === atual;
+      input.addEventListener("change", () => aoEscolher(valor));
+      label.append(input, document.createTextNode(rotulo));
+      return label;
+    }),
+  );
+}
+
+function renderizar(dados: Dados, estado: Estado): void {
+  gravarEstado(estado);
+  const ordenados = ranking(dados.postos, estado.combustivel, estado.cidade);
+  const faixas = faixasDePreco(ordenados, estado.combustivel);
+  const marcadores = desenharPostos(mapa, camada, ordenados, estado.combustivel, faixas);
+
+  tituloLista.textContent = `${NOMES_COMBUSTIVEL[estado.combustivel]} · ${
+    estado.cidade ?? "toda a Baixada"
+  }`;
+
+  if (ordenados.length === 0) {
+    const vazio = document.createElement("li");
+    vazio.className = "ranking__vazio";
+    vazio.textContent = "Nenhum posto pesquisado pela ANP vende este combustível aqui.";
+    listaEl.replaceChildren(vazio);
+    return;
+  }
+
+  listaEl.replaceChildren(
+    ...ordenados.map((posto) => {
+      const preco = posto.precos[estado.combustivel]!;
+      const item = document.createElement("li");
+      item.className = `item item--${faixas.get(posto.cnpj)}`;
+      const marcador = marcadores.get(posto.cnpj);
+      const local = marcador
+        ? ""
+        : '<span class="item__aviso">Sem localização no mapa</span>';
+      const conteudo = `
+        <span class="item__preco">${formatarPreco(preco.valor)}</span>
+        <span class="item__nome">${escapar(titulo(posto.nome))}</span>
+        <span class="item__endereco">${escapar(
+          titulo(`${posto.endereco.logradouro}, ${posto.endereco.numero}`),
+        )} · ${escapar(posto.endereco.municipio)}</span>
+        <span class="item__data">Coleta em ${formatarData(preco.data)}</span>
+        ${local}`;
+      if (marcador) {
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "item__botao";
+        botao.innerHTML = conteudo;
+        botao.addEventListener("click", () => {
+          focar(mapa, marcador);
+          document.getElementById("mapa")!.scrollIntoView({ block: "nearest" });
+        });
+        item.append(botao);
+      } else {
+        item.innerHTML = `<div class="item__botao">${conteudo}</div>`;
+      }
+      return item;
+    }),
+  );
+}
+
+function iniciar(dados: Dados): void {
+  const disponiveis = combustiveisDisponiveis(dados.postos);
+  const estado = lerEstado(disponiveis);
+
+  botoesDeOpcao(
+    combustiveisEl,
+    "combustivel",
+    disponiveis.map((c) => ({ valor: c, rotulo: NOMES_COMBUSTIVEL[c] })),
+    estado.combustivel,
+    (valor) => {
+      estado.combustivel = valor;
+      renderizar(dados, estado);
+    },
+  );
+  botoesDeOpcao(
+    cidadesEl,
+    "cidade",
+    [{ valor: "", rotulo: "Todas" }, ...CIDADES.map((c) => ({ valor: c, rotulo: c }))],
+    estado.cidade ?? "",
+    (valor) => {
+      estado.cidade = valor || null;
+      renderizar(dados, estado);
+    },
+  );
+
+  const semana = dados.semanas[0];
+  status.textContent = semana?.fim
+    ? `Pesquisa ANP até ${formatarData(semana.fim)} · ${dados.postos.length} postos`
+    : `${dados.postos.length} postos`;
+  renderizar(dados, estado);
+}
+
 carregarDados()
-  .then((dados) => {
-    desenharPostos(mapa, camada, dados.postos, "gasolina_comum");
-    const semana = dados.semanas[0];
-    status.textContent = semana?.fim
-      ? `Pesquisa ANP até ${formatarData(semana.fim)} · ${dados.postos.length} postos`
-      : `${dados.postos.length} postos`;
-  })
+  .then(iniciar)
   .catch((erro: unknown) => {
     status.textContent = "Não foi possível carregar os preços. Tente recarregar a página.";
     status.classList.add("atualizacao--erro");
