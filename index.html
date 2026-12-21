@@ -39,9 +39,12 @@
     </nav>
     <main class="conteudo">
       <section class="lista" aria-labelledby="titulo-lista">
-        <h2 id="titulo-lista" class="lista__titulo">Mais baratos</h2>
-        <p id="resumo" class="resumo" aria-live="polite">Calculando a diferença de preço…</p>
-        <ol id="ranking" class="ranking">
+        <h2 id="titulo-lista" class="lista__titulo">Mais barato</h2>
+        <div id="destaque" class="destaque" aria-live="polite">
+          <p class="destaque__rotulo">Carregando preços…</p>
+        </div>
+        <p id="resumo" class="resumo"></p>
+        <ol id="ranking" class="ranking" aria-label="Postos do mais barato ao mais caro">
           <li class="ranking__vazio">Carregando preços…</li>
         </ol>
         <details id="sem-preco" class="sem-preco" hidden>

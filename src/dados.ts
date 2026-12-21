@@ -236,7 +236,9 @@ export async function carregarInformados(url = "/api/precos"): Promise<Informado
 /** "hoje", "ontem", "há 3 dias". */
 export function haQuanto(iso: string, agora = new Date()): string {
   const dia = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
-  const dias = Math.round((dia(agora) - dia(new Date(iso))) / 86_400_000);
+  // "2026-12-14" (só a data) é um dia do calendário, não meia-noite UTC.
+  const quando = iso.length === 10 ? new Date(`${iso}T12:00:00`) : new Date(iso);
+  const dias = Math.round((dia(agora) - dia(quando)) / 86_400_000);
   if (dias <= 0) return "hoje";
   if (dias === 1) return "ontem";
   return `há ${dias} dias`;
@@ -291,4 +293,48 @@ export function linkCorrecao(posto?: Posto): string {
     params.set("title", "Posto faltando");
   }
   return `${REPOSITORIO}/issues/new?${params}`;
+}
+
+const SUFIXOS = [
+  /\s*[-–,]?\s*\b(ltda|limitada|eireli|epp|me|s\/?a|sociedade empresaria unipessoal)\.?\s*$/i,
+  /\s+(e\s+)?(com(ercio|\.)?\s+)?(e\s+)?(servicos|serviços)\s+automotivos\s*$/i,
+  /\s+(com(ercio|\.)?\s+)?(varejista\s+)?(de\s+)?(combustiveis|combustíveis)(\s+e\s+\w+)?\s*$/i,
+  /\s+(com(ercio|\.)?|e)\s*$/i,
+  /\s+com(ercio|\.)?\s+(e\s+\w+\s+)?de\s+.*$/i,
+  /\s+comercio\s+e\s+industria\s*$/i,
+];
+
+/** Nome para a vitrine: sem "Ltda", "Comércio de Combustíveis" e afins. */
+export function nomeCurto(nome: string): string {
+  let curto = nome.trim();
+  for (let i = 0; i < 4; i++) {
+    const antes = curto;
+    for (const sufixo of SUFIXOS) curto = curto.replace(sufixo, "");
+    if (curto === antes) break;
+  }
+  curto = curto.replace(/[\s&,-]+$/, "");
+  // "Auto Posto Novo Milenio" -> "Novo Milenio": na lista, todo mundo é posto.
+  const semPrefixo = curto.replace(/^(auto\s+)?posto\s+(?!(de|da|do|e)\s)/i, "");
+  if (semPrefixo.length >= 4) curto = semPrefixo;
+  const final = titulo(curto.length >= 3 ? curto : nome);
+  return final.replace(/\b(I{2,3})\b/gi, (r) => r.toUpperCase());
+}
+
+/** Bairro e cidade, para a segunda linha da lista. */
+export function ondeFica(posto: Posto, comCidade = true): string {
+  const { bairro, municipio } = posto.endereco;
+  return [bairro && titulo(bairro), comCidade && municipio].filter(Boolean).join(" · ");
+}
+
+/** Abre a rota no Google Maps: pelo ponto, quando ele é exato; senão pelo endereço. */
+export function linkRota(posto: Posto): string {
+  const params = new URLSearchParams({ api: "1" });
+  const exato = posto.local && ["posto", "endereco", "manual"].includes(posto.local.precisao);
+  if (exato) {
+    params.set("destination", `${posto.local!.lat},${posto.local!.lon}`);
+  } else {
+    const e = posto.endereco;
+    params.set("destination", `${titulo(e.logradouro)}, ${e.numero} - ${e.municipio}, SP`);
+  }
+  return `https://www.google.com/maps/dir/?${params}`;
 }
