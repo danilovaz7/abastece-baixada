@@ -12,7 +12,7 @@
   "nome": "OpenStreetMap (postos mapeados) e Nominatim (endereços)",
   "credito": "Localização: © colaboradores do OpenStreetMap (ODbL)"
  },
- "geradoEm": "2026-12-21T19:36:38+00:00",
+ "geradoEm": "2026-12-26T17:10:50+00:00",
  "semanas": [
   {
    "inicio": "2026-12-13",
@@ -1395,7 +1395,7 @@
    "cnpj": "18018793000131",
    "nome": "AUTO POSTO BARTOLOMEU DE GUSMAO II LTDA.",
    "razaoSocial": "AUTO POSTO BARTOLOMEU DE GUSMAO II LTDA.",
-   "bandeira": "BRANCA",
+   "bandeira": "VIBRA",
    "endereco": {
     "logradouro": "AVENIDA BARTOLOMEU DE GUSMAO",
     "numero": "131",
